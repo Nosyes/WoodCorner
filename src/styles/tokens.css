@@ -1,0 +1,30 @@
+/* Token giao diện theo docs/06-giao-dien.md mục 1. Component chỉ dùng các tên này (CD-04). */
+@theme {
+  --color-*: initial;
+  --color-bg: #fff8f0;
+  --color-card: #ffffff;
+  --color-pink: #ff9cae;
+  --color-pink-shadow: #d9687e;
+  --color-mint: #a8d8b9;
+  --color-ink: #5a3e36;
+  --color-kitchen: #ffdccb;
+  --color-tier-blue: #8ec5ff;
+  --color-tier-purple: #c3a6ff;
+  --color-tier-gold: #ffd166;
+
+  --background-image-tier-rainbow: linear-gradient(
+    100deg,
+    #ff9cae,
+    #ffc08a,
+    #ffe08a,
+    #a5e3b4,
+    #9dceff,
+    #cdb5ff
+  );
+
+  --font-title: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --container-app: 720px;
+}

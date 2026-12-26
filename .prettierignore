@@ -1,0 +1,7 @@
+dist
+coverage
+package-lock.json
+prototype
+apps-script
+docs
+*.md
