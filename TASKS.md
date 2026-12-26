@@ -7,7 +7,7 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 - [x] **T0.1 [NGƯỜI DÙNG]** Tạo repo công khai và bật Pages (`docs/07-cai-dat.md` bước 1).
 - [x] **T0.2** Khung dự án Vite + React + TS, Tailwind với token màu, font `@fontsource`, ESLint, Prettier, Vitest, `.gitignore`, `.env.example`.
   Xong khi: `npm run check` và `npm run build` chạy được.
-- [ ] **T0.3** Workflow `ci.yml`, `deploy.yml` (tạm chỉ phần build và Pages), `keepalive.yml` (tạm tắt bước gọi ping).
+- [x] **T0.3** Workflow `ci.yml`, `deploy.yml` (tạm chỉ phần build và Pages), `keepalive.yml` (tạm tắt bước gọi ping).
   Xong khi: push lên `main` thì trang tạm hiện ở GitHub Pages.
 - [ ] **T0.4 [NGƯỜI DÙNG]** Tạo project Supabase, cài Auth, gửi URL, ref, khoá công khai; dán Secrets và Variables (bước 3 và 4, trừ 3.4).
 - [ ] **T0.5** `supabase init`, migration `0001_schema.sql`, `0002_rls.sql` (gồm `is_member`, `other_member`, `ping`, trigger tạo profile), test BM-02. Bật đủ các bước Supabase trong `deploy.yml` và `keepalive.yml`.
