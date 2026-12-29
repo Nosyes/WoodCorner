@@ -11,4 +11,4 @@
 | T0.5 | `deploy.yml` dừng nếu project còn cho đăng ký mới hoặc thiếu Secrets | Không đẩy DB lên khi người lạ còn có thể tạo tài khoản. |
 | T0.5 | Cấu hình Supabase nằm ở `supabase/config.jsonc` thay vì `config.toml` | CLI 3.x tạo file dạng này. |
 | T0.5 | CI không chạy riêng `db reset` | `supabase start` trên máy mới đã chạy đủ migration và seed. |
-| T0.5 | Repo tên `WoodCorner`, app vẫn tên Wishdishes. Địa chỉ app: `https://phongluong99.github.io/WoodCorner/` | Người dùng chốt ngày 2026-12-30. |
+| T0.5 | Repo là `Nosyes/WoodCorner`, app vẫn tên Wishdishes. Địa chỉ app: `https://nosyes.github.io/WoodCorner/` | Người dùng chốt ngày 2026-12-30. |
