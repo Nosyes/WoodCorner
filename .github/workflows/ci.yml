@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Cổng Supabase nằm trong dải cổng tạm của Linux; giữ riêng để kết nối khác không chiếm mất.
+      - name: Reserve Supabase ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
