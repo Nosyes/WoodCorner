@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   // Phải khớp tên repo GitHub, kể cả chữ hoa. deploy.yml truyền tên repo thật qua BASE_PATH.
-  base: process.env.BASE_PATH ?? '/Wishdishes/',
+  base: process.env.BASE_PATH ?? '/WoodCorner/',
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom',
