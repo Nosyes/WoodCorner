@@ -14,7 +14,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Ping Supabase
-        if: false # Bật ở T0.5 khi đã có hàm ping().
         env:
           SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           SUPABASE_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}

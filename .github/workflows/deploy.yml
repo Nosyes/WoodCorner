@@ -1,6 +1,6 @@
 name: deploy
 
-# Chỉ chạy khi CI trên main đã xanh. Các bước Supabase thêm ở T0.5.
+# Chỉ chạy khi CI trên main đã xanh. Bước deploy Edge Function send-mail thêm ở T2.3.
 on:
   workflow_run:
     workflows: [ci]
@@ -17,8 +17,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  pages:
+  supabase:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check settings
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          missing=0
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
+            if [ -z "${!name}" ]; then echo "::error::Missing $name (docs/07-cai-dat.md, step 4)"; missing=1; fi
+          done
+          [ "$missing" = 0 ]
+          # BM-01: không đẩy DB khi project còn cho người lạ đăng ký.
+          curl --fail --silent --show-error --retry 3 --max-time 30 \
+            "$VITE_SUPABASE_URL/auth/v1/settings" -H "apikey: $VITE_SUPABASE_ANON_KEY" \
+            | jq -e '.disable_signup == true' > /dev/null \
+            || { echo "::error::BM-01: turn off 'Allow new users to sign up' in Supabase"; exit 1; }
+      - name: Push migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          npx supabase link --project-ref "$SUPABASE_PROJECT_REF"
+          # CLI 3.x mặc định nhắm vào DB local, nên phải có --remote.
+          npx supabase db push --remote --yes
+
+  pages:
+    needs: supabase
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

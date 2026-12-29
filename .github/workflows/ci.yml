@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Các job độc lập nên chạy song song. Job test DB và e2e thêm ở T0.5 và T1.8.
+  # Các job độc lập nên chạy song song. Job e2e thêm ở T1.8.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -28,3 +28,26 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run ${{ matrix.script }}
+
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # DB mới tinh: start tự chạy mọi migration và seed.sql, tương đương db reset.
+      - name: Start Supabase
+        run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+      - name: Test DB
+        run: |
+          set -o pipefail
+          npx supabase test db 2>&1 | tee db-test.log
+      - name: Show failures
+        if: failure() && hashFiles('db-test.log') != ''
+        run: |
+          log=$(tail -n 40 db-test.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=db tests::$log"
