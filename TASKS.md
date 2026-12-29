@@ -9,8 +9,8 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
   Xong khi: `npm run check` và `npm run build` chạy được.
 - [x] **T0.3** Workflow `ci.yml`, `deploy.yml` (tạm chỉ phần build và Pages), `keepalive.yml` (tạm tắt bước gọi ping).
   Xong khi: push lên `main` thì trang tạm hiện ở GitHub Pages.
-- [ ] **T0.4 [NGƯỜI DÙNG]** Tạo project Supabase, cài Auth, gửi URL, ref, khoá công khai; dán Secrets và Variables (bước 3 và 4, trừ 3.4).
-- [ ] **T0.5** `supabase init`, migration `0001_schema.sql`, `0002_rls.sql` (gồm `is_member`, `other_member`, `ping`, trigger tạo profile), test BM-02. Bật đủ các bước Supabase trong `deploy.yml` và `keepalive.yml`.
+- [x] **T0.4 [NGƯỜI DÙNG]** Tạo project Supabase, cài Auth, gửi URL, ref, khoá công khai; dán Secrets và Variables (bước 3 và 4, trừ 3.4).
+- [x] **T0.5** `supabase init`, migration `0001_schema.sql`, `0002_rls.sql` (gồm `is_member`, `other_member`, `ping`, trigger tạo profile), test BM-02. Bật đủ các bước Supabase trong `deploy.yml` và `keepalive.yml`.
   Xong khi: CI chạy test DB xanh, deploy đẩy được migration lên project thật.
 - [ ] **T0.6 [NGƯỜI DÙNG]** Tạo 2 tài khoản (bước 3.4). Báo agent tên hiển thị mong muốn.
 - [ ] **T0.7** F0: đăng nhập, quên mật khẩu, guard, khung app với thanh điều hướng dưới, các trạng thái tải/trống/lỗi dùng chung, `strings.ts`, ánh xạ mã lỗi.
@@ -65,3 +65,6 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 ## Ghi chú của agent
 
 (Agent ghi quyết định nhỏ hoặc vấn đề gặp phải ở đây, kèm mã việc.)
+
+- **T0.5:** Repo là `Nosyes/WoodCorner`, app ở `https://nosyes.github.io/WoodCorner/`. Database đặt ở Frankfurt (`eu-central-1`). Bước deploy Edge Function để tới T2.3 vì chưa có function.
+- **T0.5:** Test `NOT_MEMBER` của BM-02 viết cùng hàm RPC ghi dữ liệu đầu tiên (T1.2), vì hiện chưa có hàm nào để gọi.
