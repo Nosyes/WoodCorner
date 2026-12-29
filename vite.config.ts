@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  // Phải khớp tên repo GitHub, kể cả chữ hoa.
-  base: '/Wishdishes/',
+  // Phải khớp tên repo GitHub, kể cả chữ hoa. deploy.yml truyền tên repo thật qua BASE_PATH.
+  base: process.env.BASE_PATH ?? '/Wishdishes/',
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom',
