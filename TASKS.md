@@ -30,9 +30,9 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 
 ## Giai đoạn 2 – Hai người phối hợp
 
-- [ ] **T2.1** DB: `share_menus`, `create_proposal`, `mark_proposal_seen`, `review_proposal`, `cancel_proposal`, `mark_events_read`, `request_resend` + test DX-01..04, DX-06.
-- [ ] **T2.2** DB: `shopping_suggestions`, `create_shopping_list`, `mark_list_seen`, `toggle_bought` + test DX-05.
-- [ ] **T2.3** Edge Function `send-mail` (có `MAIL_DRY_RUN`), mẫu mail tiếng Việt, deploy qua `deploy.yml`.
+- [x] **T2.1** DB: `share_menus`, `create_proposal`, `mark_proposal_seen`, `review_proposal`, `cancel_proposal`, `mark_events_read`, `request_resend` + test DX-01..04, DX-06.
+- [x] **T2.2** DB: `shopping_suggestions`, `create_shopping_list`, `mark_list_seen`, `toggle_bought` + test DX-05.
+- [x] **T2.3** Edge Function `send-mail` (có `MAIL_DRY_RUN`), mẫu mail tiếng Việt, deploy qua `deploy.yml`.
 - [ ] **T2.4 [NGƯỜI DÙNG]** Cài Apps Script và Secrets của Edge Function (bước 5).
 - [ ] **T2.5** Màn Thông báo, chuông số chưa đọc, trạng thái mail và nút gửi lại.
 - [ ] **T2.6** F3 nhập tay (món và thực đơn), F5 duyệt với dòng thời gian, nút "Gửi mail" và "Đề xuất thay vì lưu" ở F2.

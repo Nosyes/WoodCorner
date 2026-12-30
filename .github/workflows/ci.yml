@@ -44,7 +44,10 @@ jobs:
       - run: npm ci
       # DB mới tinh: start tự chạy mọi migration và seed.sql, tương đương db reset.
       - name: Start Supabase
-        run: npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+        run: |
+          # Edge Function chỉ giả vờ gửi mail khi test.
+          echo 'MAIL_DRY_RUN=1' > supabase/functions/.env
+          npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor
       - name: Test DB
         run: |
           set -o pipefail
@@ -67,6 +70,27 @@ jobs:
             curl -sS "$API_URL/rest/v1/profiles?select=id" -H "apikey: $key" -H "Authorization: Bearer $token" \
               | tee db-test.log | jq -e 'length == 2'
           done
+      - name: Mail function smoke test
+        run: |
+          eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|PUBLISHABLE_KEY)=')"
+          key="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          login() {
+            curl -sS "$API_URL/auth/v1/token?grant_type=password" -H "apikey: $key" -H 'Content-Type: application/json' \
+              -d "{\"email\":\"$1\",\"password\":\"local-only-123\"}" | jq -er .access_token
+          }
+          an=$(login an@example.com)
+          binh=$(login binh@example.com)
+          event=$(curl -sS "$API_URL/rest/v1/rpc/create_proposal" -H "apikey: $key" -H "Authorization: Bearer $an" \
+            -H 'Content-Type: application/json' \
+            -d '{"p_type":"dish","p_payload":{"name":"Rau","category":"rau","ingredients":[{"name":"rau"}]}}' | jq -er .event_id)
+          send() {
+            curl -sS "$API_URL/functions/v1/send-mail" -H "apikey: $key" -H "Authorization: Bearer $1" \
+              -H 'Content-Type: application/json' -d "{\"event_id\":\"$event\"}" | tee -a db-test.log
+          }
+          rm -f db-test.log
+          send "$binh" | jq -e '.error == "FORBIDDEN"'
+          send "$an" | jq -e '.status == "sent"'
+          send "$an" | jq -e '.status == "skipped"'
       - name: Show failures
         if: failure() && hashFiles('db-test.log') != ''
         run: |

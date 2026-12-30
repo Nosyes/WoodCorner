@@ -24,3 +24,7 @@
 | T1.5 | Bật Special mà chưa có món Special nào thì gợi ý bữa thường và kèm cảnh báo | Không để trống ngày đó. |
 | T1.6 | Đổi một buổi đã có món cũng đi qua bảng chọn trùng | Đúng TD-06, tránh ghi đè nhầm món người kia vừa xếp. |
 | T1.8 | CI chạy Playwright theo từng khung hình trên hai máy song song | Mỗi khung có DB riêng, kết quả sớm hơn. |
+| T2.1 | Đề xuất món luôn tạo món mới, bỏ `id` nếu có trong payload | Không cho sửa món có sẵn qua đường đề xuất. |
+| T2.1 | `request_resend` không làm gì với mail đã gửi | Tránh gửi trùng. |
+| T2.2 | Danh sách cần mua dùng lỗi `NOT_OWNER` khi không phải người nhận | Bảng mã lỗi không có mã riêng cho việc này. |
+| T2.3 | Trong lúc gửi, `mail_error` tạm là `SENDING` | Hai lần gọi cùng lúc chỉ gửi một mail. Bấm "Gửi lại" sẽ xoá dấu này. |
