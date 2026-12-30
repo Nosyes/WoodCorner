@@ -599,9 +599,74 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _clean: { Args: { p_text: string }; Returns: string }
+      _fail: { Args: { p_code: string; p_detail?: Json }; Returns: undefined }
+      _parse_menus: {
+        Args: { p_menus: Json }
+        Returns: {
+          dish_ids: string[]
+          idx: number
+          meal_date: string
+          slot: Database["public"]["Enums"]["meal_slot"]
+        }[]
+      }
+      _require_member: { Args: Record<PropertyKey, never>; Returns: undefined }
+      _save_dish_core: {
+        Args: { p_actor: string; p_dish: Json }
+        Returns: string
+      }
+      _save_menus_core: {
+        Args: {
+          p_actor: string
+          p_menus: Json
+          p_resolutions: Json
+          p_source: string
+        }
+        Returns: Json
+      }
+      _slots_conflict: {
+        Args: {
+          a: Database["public"]["Enums"]["meal_slot"]
+          b: Database["public"]["Enums"]["meal_slot"]
+        }
+        Returns: boolean
+      }
+      _steps: { Args: { p_steps: Json }; Returns: string[] }
+      _today: { Args: Record<PropertyKey, never>; Returns: string }
+      _validate_dish: { Args: { p_dish: Json }; Returns: undefined }
+      delete_holiday: { Args: { p_id: string }; Returns: undefined }
+      export_all: { Args: Record<PropertyKey, never>; Returns: Json }
+      import_holidays: { Args: { p_rows: Json }; Returns: number }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_special_day: { Args: { d: string }; Returns: boolean }
       other_member: { Args: Record<PropertyKey, never>; Returns: string }
       ping: { Args: Record<PropertyKey, never>; Returns: number }
+      save_dish: { Args: { p_dish: Json }; Returns: string }
+      save_holiday: {
+        Args: { p_date: string; p_id: string; p_name: string; p_source: string }
+        Returns: string
+      }
+      save_menus: {
+        Args: { p_menus: Json; p_resolutions?: Json; p_source?: string }
+        Returns: Json
+      }
+      set_dish_status: {
+        Args: { p_confirm?: boolean; p_id: string; p_status: string }
+        Returns: Json
+      }
+      suggest_menus: {
+        Args: {
+          p_dates: string[]
+          p_include_special: boolean
+          p_slots: Database["public"]["Enums"]["meal_slot"][]
+        }
+        Returns: Json
+      }
+      tier_of: {
+        Args: { c: Database["public"]["Enums"]["dish_category"] }
+        Returns: Database["public"]["Enums"]["gacha_tier"]
+      }
+      update_display_name: { Args: { p_name: string }; Returns: undefined }
     }
     Enums: {
       dish_category:

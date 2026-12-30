@@ -22,3 +22,49 @@ select
   jsonb_build_object('sub', id::text, 'email', email, 'email_verified', true),
   'email', now(), now(), now()
 from auth.users;
+
+-- Món và ngày lễ mẫu, tạo qua chính hàm của app.
+select set_config(
+  'request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', false
+);
+
+select save_dish(jsonb_build_object(
+  'name', d.name, 'category', d.category,
+  'ingredients', (
+    select jsonb_agg(jsonb_build_object('name', btrim(i), 'quantity', null, 'unit', null))
+    from unnest(string_to_array(d.ingredients, ',')) i
+  ),
+  'prep_steps', '["Rửa sạch, sơ chế nguyên liệu"]'::jsonb,
+  'cooking_steps', '["Nấu chín, nêm vừa ăn"]'::jsonb
+))
+from (values
+  ('Phở bò', 'special', 'bánh phở, thịt bò, hành tây'),
+  ('Cơm tấm', 'special', 'gạo tấm, sườn heo, trứng gà'),
+  ('Hủ tiếu', 'special', 'hủ tiếu, tôm, thịt heo'),
+  ('Canh chua cá lóc', 'canh', 'cá lóc, me, cà chua'),
+  ('Canh bí đỏ', 'canh', 'bí đỏ, thịt bằm'),
+  ('Canh rau ngót', 'canh', 'rau ngót, thịt bằm'),
+  ('Thịt kho trứng', 'mon_man', 'thịt ba chỉ, trứng gà, nước dừa'),
+  ('Cá kho tộ', 'mon_man', 'cá lóc, nước màu'),
+  ('Gà kho gừng', 'mon_man', 'thịt gà, gừng'),
+  ('Rau muống xào tỏi', 'rau', 'rau muống, tỏi'),
+  ('Cải thìa luộc', 'rau', 'cải thìa'),
+  ('Đậu que xào', 'rau', 'đậu que, tỏi'),
+  ('Bánh mì ốp la', 'mon_sang', 'bánh mì, trứng gà'),
+  ('Xôi mặn', 'mon_sang', 'nếp, lạp xưởng'),
+  ('Cháo thịt bằm', 'mon_sang', 'gạo, thịt bằm'),
+  ('Đậu hũ chiên', 'mon_phu', 'đậu hũ'),
+  ('Dưa leo trộn', 'mon_phu', 'dưa leo, giấm'),
+  ('Bắp xào', 'an_vat', 'bắp, bơ'),
+  ('Khoai lang chiên', 'an_vat', 'khoai lang'),
+  ('Chè ba màu', 'trang_mieng', 'đậu đỏ, đậu xanh, nước cốt dừa'),
+  ('Bánh flan', 'trang_mieng', 'trứng gà, sữa tươi')
+) as d (name, category, ingredients);
+
+select import_holidays('[
+  {"date":"2027-01-01","name":"Tết Dương lịch"},
+  {"date":"2027-02-06","name":"Mùng 1 Tết"},
+  {"date":"2027-04-30","name":"Ngày Giải phóng miền Nam"}
+]');
+
+select set_config('request.jwt.claims', '', false);
