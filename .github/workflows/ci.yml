@@ -49,8 +49,24 @@ jobs:
         run: |
           set -o pipefail
           npx supabase test db 2>&1 | tee db-test.log
+      - name: Check generated DB types
+        run: |
+          set -o pipefail
+          npx supabase gen types typescript --schema public > types.generated.ts
+          diff -u src/lib/database.types.ts types.generated.ts 2>&1 | tee db-test.log
+      # Đăng nhập thật qua Auth và đọc dữ liệu qua API bằng 2 người dùng trong seed.sql.
+      - name: Sign in smoke test
+        run: |
+          eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|PUBLISHABLE_KEY)=')"
+          key="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          for email in an@example.com binh@example.com; do
+            token=$(curl -sS "$API_URL/auth/v1/token?grant_type=password" -H "apikey: $key" -H 'Content-Type: application/json' \
+              -d "{\"email\":\"$email\",\"password\":\"local-only-123\"}" | tee db-test.log | jq -er .access_token)
+            curl -sS "$API_URL/rest/v1/profiles?select=id" -H "apikey: $key" -H "Authorization: Bearer $token" \
+              | tee db-test.log | jq -e 'length == 2'
+          done
       - name: Show failures
         if: failure() && hashFiles('db-test.log') != ''
         run: |
           log=$(tail -n 40 db-test.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-          echo "::error title=db tests::$log"
+          echo "::error title=db job::$log"

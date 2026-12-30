@@ -1,0 +1,759 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  public: {
+    Tables: {
+      dish_ingredients: {
+        Row: {
+          created_at: string
+          dish_id: string
+          id: string
+          ingredient_id: string
+          position: number
+          quantity: number | null
+          unit: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dish_id: string
+          id?: string
+          ingredient_id: string
+          position?: number
+          quantity?: number | null
+          unit?: string | null
+        }
+        Update: {
+          created_at?: string
+          dish_id?: string
+          id?: string
+          ingredient_id?: string
+          position?: number
+          quantity?: number | null
+          unit?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dish_ingredients_dish_id_fkey"
+            columns: ["dish_id"]
+            isOneToOne: false
+            referencedRelation: "dishes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "dish_ingredients_ingredient_id_fkey"
+            columns: ["ingredient_id"]
+            isOneToOne: false
+            referencedRelation: "ingredients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dishes: {
+        Row: {
+          category: Database["public"]["Enums"]["dish_category"]
+          cooking_steps: string[]
+          created_at: string
+          created_by: string
+          id: string
+          name: string
+          prep_steps: string[]
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: Database["public"]["Enums"]["dish_category"]
+          cooking_steps?: string[]
+          created_at?: string
+          created_by: string
+          id?: string
+          name: string
+          prep_steps?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["dish_category"]
+          cooking_steps?: string[]
+          created_at?: string
+          created_by?: string
+          id?: string
+          name?: string
+          prep_steps?: string[]
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dishes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          actor_id: string
+          created_at: string
+          entity_id: string
+          entity_type: string
+          event: string
+          id: string
+          mail_error: string | null
+          mail_status: string
+          payload: NonNullable<Json>
+          read_at: string | null
+          recipient_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          event: string
+          id?: string
+          mail_error?: string | null
+          mail_status?: string
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          recipient_id: string
+        }
+        Update: {
+          actor_id?: string
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          event?: string
+          id?: string
+          mail_error?: string | null
+          mail_status?: string
+          payload?: NonNullable<Json>
+          read_at?: string | null
+          recipient_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gacha_cards: {
+        Row: {
+          bonus_of: number | null
+          created_at: string
+          dish_id: string | null
+          id: string
+          ingredient_id: string | null
+          is_pity: boolean
+          position: number
+          roll_id: string
+          tier: Database["public"]["Enums"]["gacha_tier"]
+        }
+        ComputedFields: never
+        Insert: {
+          bonus_of?: number | null
+          created_at?: string
+          dish_id?: string | null
+          id?: string
+          ingredient_id?: string | null
+          is_pity?: boolean
+          position: number
+          roll_id: string
+          tier: Database["public"]["Enums"]["gacha_tier"]
+        }
+        Update: {
+          bonus_of?: number | null
+          created_at?: string
+          dish_id?: string | null
+          id?: string
+          ingredient_id?: string | null
+          is_pity?: boolean
+          position?: number
+          roll_id?: string
+          tier?: Database["public"]["Enums"]["gacha_tier"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gacha_cards_dish_id_fkey"
+            columns: ["dish_id"]
+            isOneToOne: false
+            referencedRelation: "dishes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gacha_cards_ingredient_id_fkey"
+            columns: ["ingredient_id"]
+            isOneToOne: false
+            referencedRelation: "ingredients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gacha_cards_roll_id_fkey"
+            columns: ["roll_id"]
+            isOneToOne: false
+            referencedRelation: "gacha_rolls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gacha_rates: {
+        Row: {
+          rate: number
+          tier: Database["public"]["Enums"]["gacha_tier"]
+        }
+        ComputedFields: never
+        Insert: {
+          rate: number
+          tier: Database["public"]["Enums"]["gacha_tier"]
+        }
+        Update: {
+          rate?: number
+          tier?: Database["public"]["Enums"]["gacha_tier"]
+        }
+        Relationships: []
+      }
+      gacha_rolls: {
+        Row: {
+          card_count: number
+          cost: number
+          created_at: string
+          id: string
+          request_id: string
+          roll_date: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          card_count: number
+          cost: number
+          created_at?: string
+          id?: string
+          request_id: string
+          roll_date: string
+          user_id: string
+        }
+        Update: {
+          card_count?: number
+          cost?: number
+          created_at?: string
+          id?: string
+          request_id?: string
+          roll_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gacha_rolls_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gacha_settings: {
+        Row: {
+          cost_five: number
+          cost_one: number
+          daily_eyes: number
+          double_chance: number
+          id: boolean
+          pity_threshold: number
+          pity_unit: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_five?: number
+          cost_one?: number
+          daily_eyes?: number
+          double_chance?: number
+          id?: boolean
+          pity_threshold?: number
+          pity_unit?: string
+        }
+        Update: {
+          cost_five?: number
+          cost_one?: number
+          daily_eyes?: number
+          double_chance?: number
+          id?: boolean
+          pity_threshold?: number
+          pity_unit?: string
+        }
+        Relationships: []
+      }
+      holidays: {
+        Row: {
+          created_at: string
+          holiday_date: string
+          id: string
+          name: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          holiday_date: string
+          id?: string
+          name: string
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          holiday_date?: string
+          id?: string
+          name?: string
+          source?: string
+        }
+        Relationships: []
+      }
+      ingredients: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      menu_items: {
+        Row: {
+          created_at: string
+          dish_id: string
+          id: string
+          menu_id: string
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          dish_id: string
+          id?: string
+          menu_id: string
+          position?: number
+        }
+        Update: {
+          created_at?: string
+          dish_id?: string
+          id?: string
+          menu_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menu_items_dish_id_fkey"
+            columns: ["dish_id"]
+            isOneToOne: false
+            referencedRelation: "dishes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "menu_items_menu_id_fkey"
+            columns: ["menu_id"]
+            isOneToOne: false
+            referencedRelation: "menus"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      menus: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          meal_date: string
+          replaced_at: string | null
+          slot: Database["public"]["Enums"]["meal_slot"]
+          source: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          meal_date: string
+          replaced_at?: string | null
+          slot: Database["public"]["Enums"]["meal_slot"]
+          source: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          meal_date?: string
+          replaced_at?: string | null
+          slot?: Database["public"]["Enums"]["meal_slot"]
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "menus_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          email: string
+          gacha_pity: number
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name: string
+          email: string
+          gacha_pity?: number
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          email?: string
+          gacha_pity?: number
+          id?: string
+        }
+        Relationships: []
+      }
+      proposals: {
+        Row: {
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          id: string
+          payload: NonNullable<Json>
+          reject_reason: string | null
+          result_ids: string[]
+          reviewer_id: string
+          status: string
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          decided_at?: string | null
+          id?: string
+          payload: NonNullable<Json>
+          reject_reason?: string | null
+          result_ids?: string[]
+          reviewer_id: string
+          status?: string
+          type: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          id?: string
+          payload?: NonNullable<Json>
+          reject_reason?: string | null
+          result_ids?: string[]
+          reviewer_id?: string
+          status?: string
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "proposals_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shopping_items: {
+        Row: {
+          id: string
+          is_bought: boolean
+          list_id: string
+          name: string
+          position: number
+          quantity: number | null
+          unit: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          is_bought?: boolean
+          list_id: string
+          name: string
+          position?: number
+          quantity?: number | null
+          unit?: string | null
+        }
+        Update: {
+          id?: string
+          is_bought?: boolean
+          list_id?: string
+          name?: string
+          position?: number
+          quantity?: number | null
+          unit?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_items_list_id_fkey"
+            columns: ["list_id"]
+            isOneToOne: false
+            referencedRelation: "shopping_lists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shopping_lists: {
+        Row: {
+          created_at: string
+          created_by: string
+          date_from: string | null
+          date_to: string | null
+          id: string
+          recipient_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          date_from?: string | null
+          date_to?: string | null
+          id?: string
+          recipient_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          date_from?: string | null
+          date_to?: string | null
+          id?: string
+          recipient_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shopping_lists_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shopping_lists_recipient_id_fkey"
+            columns: ["recipient_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
+      other_member: { Args: Record<PropertyKey, never>; Returns: string }
+      ping: { Args: Record<PropertyKey, never>; Returns: number }
+    }
+    Enums: {
+      dish_category:
+        | "special"
+        | "canh"
+        | "mon_man"
+        | "rau"
+        | "mon_sang"
+        | "mon_phu"
+        | "an_vat"
+        | "trang_mieng"
+      gacha_tier: "blue" | "purple" | "gold" | "rainbow"
+      meal_slot: "sang" | "trua" | "toi" | "phu" | "ca_ngay"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      dish_category: [
+        "special",
+        "canh",
+        "mon_man",
+        "rau",
+        "mon_sang",
+        "mon_phu",
+        "an_vat",
+        "trang_mieng",
+      ],
+      gacha_tier: ["blue", "purple", "gold", "rainbow"],
+      meal_slot: ["sang", "trua", "toi", "phu", "ca_ngay"],
+    },
+  },
+} as const

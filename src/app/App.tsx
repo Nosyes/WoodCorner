@@ -1,12 +1,40 @@
-import { HashRouter, Route, Routes } from 'react-router';
-import { ComingSoon } from './ComingSoon';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { useState } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router';
+import { AuthProvider, ForgotPasswordPage, LoginPage, RequireMember } from '../features/auth';
+import { strings } from '../lib/strings';
+import { AppLayout } from './AppLayout';
+import { MorePage } from './MorePage';
+import { PlaceholderPage } from './PlaceholderPage';
+import { createQueryClient } from './queryClient';
 
 export function App() {
+  const [queryClient] = useState(createQueryClient);
+  const { nav } = strings;
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="*" element={<ComingSoon />} />
-      </Routes>
-    </HashRouter>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <HashRouter>
+          <Routes>
+            <Route path="/dang-nhap" element={<LoginPage />} />
+            <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
+            <Route element={<RequireMember />}>
+              <Route element={<AppLayout />}>
+                <Route path="/lich" element={<PlaceholderPage title={nav.calendar} />} />
+                <Route path="/mon-an/:id?" element={<PlaceholderPage title={nav.dishes} />} />
+                <Route path="/rung-rinh" element={<PlaceholderPage title={nav.gacha} />} />
+                <Route path="/de-xuat/:id?" element={<PlaceholderPage title={nav.proposals} />} />
+                <Route path="/can-mua/:id?" element={<PlaceholderPage title={nav.shopping} />} />
+                <Route path="/thong-bao" element={<PlaceholderPage title={nav.notifications} />} />
+                <Route path="/dashboard" element={<PlaceholderPage title={nav.dashboard} />} />
+                <Route path="/ngay-le" element={<PlaceholderPage title={nav.holidays} />} />
+                <Route path="/them" element={<MorePage />} />
+                <Route path="*" element={<Navigate to="/lich" replace />} />
+              </Route>
+            </Route>
+          </Routes>
+        </HashRouter>
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }

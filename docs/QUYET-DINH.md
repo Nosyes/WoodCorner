@@ -12,3 +12,8 @@
 | T0.5 | Cấu hình Supabase nằm ở `supabase/config.jsonc` thay vì `config.toml` | CLI 3.x tạo file dạng này. |
 | T0.5 | CI không chạy riêng `db reset` | `supabase start` trên máy mới đã chạy đủ migration và seed. |
 | T0.5 | Repo là `Nosyes/WoodCorner`, app vẫn tên Wishdishes. Địa chỉ app: `https://nosyes.github.io/WoodCorner/` | Người dùng chốt ngày 2026-12-30. |
+| T0.7 | Link đặt lại mật khẩu dùng kiểu `implicit` | Mở link ở máy khác hoặc trong app Gmail vẫn được. |
+| T0.7 | Thêm đường dẫn `#/quen-mat-khau` và `#/them` | F0 cần hai màn này nhưng bảng định tuyến chưa có. |
+| T0.7 | Hình vẽ SVG giữ mã màu trong `components/ui/art/` | Màu là một phần của hình, chép nguyên từ prototype; CD-04 vẫn áp cho component. |
+| T0.7 | Số chưa đọc trên chuông làm ở T2.5 | Chưa có sự kiện nào trước giai đoạn 2. |
+| T0.7 | CI so `database.types.ts` với kết quả `supabase gen types` | Đổi schema mà quên sinh lại kiểu thì CI báo. |

@@ -8,6 +8,24 @@ export default tseslint.config(
   ...tseslint.configs.strict,
   reactHooks.configs.flat.recommended,
   {
+    // CD-02: chỉ src/features/*/api được gọi Supabase.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/features/*/api/**', 'src/lib/**', '**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/lib/supabase', '@supabase/*'],
+              message: 'CD-02: gọi Supabase qua hook trong src/features/*/api.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // CD-04: màu chỉ lấy từ src/styles.
     files: ['src/**/*.tsx'],
     rules: {
