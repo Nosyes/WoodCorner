@@ -1,12 +1,16 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router';
 import { AuthProvider, ForgotPasswordPage, LoginPage, RequireMember } from '../features/auth';
+import { LoadingState } from '../components/ui/states';
+import { isDebug } from '../lib/debug';
 import { strings } from '../lib/strings';
 import { AppLayout } from './AppLayout';
 import { MorePage } from './MorePage';
 import { PlaceholderPage } from './PlaceholderPage';
 import { createQueryClient } from './queryClient';
+
+const UiGallery = lazy(() => import('./UiGallery'));
 
 export function App() {
   const [queryClient] = useState(createQueryClient);
@@ -17,6 +21,16 @@ export function App() {
         <HashRouter>
           <Routes>
             <Route path="/dang-nhap" element={<LoginPage />} />
+            {isDebug() && (
+              <Route
+                path="/ui"
+                element={
+                  <Suspense fallback={<LoadingState />}>
+                    <UiGallery />
+                  </Suspense>
+                }
+              />
+            )}
             <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
             <Route element={<RequireMember />}>
               <Route element={<AppLayout />}>

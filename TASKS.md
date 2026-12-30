@@ -18,7 +18,7 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 
 ## Giai đoạn 1 – Món và thực đơn
 
-- [ ] **T1.1** Bộ UI dùng chung (`components/ui`): Button, Card, Tag theo bậc, Sheet, Dialog, EmptyState có Anh Bếp, `DishArt` theo category (lấy hình từ prototype).
+- [x] **T1.1** Bộ UI dùng chung (`components/ui`): Button, Card, Tag theo bậc, Sheet, Dialog, EmptyState có Anh Bếp, `DishArt` theo category (lấy hình từ prototype).
   Xong khi: có trang `#/ui` chỉ hiện ở `?debug=1` để xem các thành phần.
 - [ ] **T1.2** DB: `save_dish`, `set_dish_status`, `update_display_name` + test MA-01..03.
 - [ ] **T1.3** F1 giao diện đầy đủ.
