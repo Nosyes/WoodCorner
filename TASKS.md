@@ -12,7 +12,7 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 - [x] **T0.4 [NGƯỜI DÙNG]** Tạo project Supabase, cài Auth, gửi URL, ref, khoá công khai; dán Secrets và Variables (bước 3 và 4, trừ 3.4).
 - [x] **T0.5** `supabase init`, migration `0001_schema.sql`, `0002_rls.sql` (gồm `is_member`, `other_member`, `ping`, trigger tạo profile), test BM-02. Bật đủ các bước Supabase trong `deploy.yml` và `keepalive.yml`.
   Xong khi: CI chạy test DB xanh, deploy đẩy được migration lên project thật.
-- [ ] **T0.6 [NGƯỜI DÙNG]** Tạo 2 tài khoản (bước 3.4). Báo agent tên hiển thị mong muốn.
+- [x] **T0.6 [NGƯỜI DÙNG]** Tạo 2 tài khoản (bước 3.4). Báo agent tên hiển thị mong muốn.
 - [ ] **T0.7** F0: đăng nhập, quên mật khẩu, guard, khung app với thanh điều hướng dưới, các trạng thái tải/trống/lỗi dùng chung, `strings.ts`, ánh xạ mã lỗi.
   Xong khi: cả hai tài khoản đăng nhập được trên GitHub Pages; đăng xuất được.
 
