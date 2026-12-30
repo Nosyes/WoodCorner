@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Button } from '../components/ui/Button';
-import { signOut, useAuth, useMembers } from '../features/auth';
+import { DisplayNameForm, signOut } from '../features/auth';
+import { ExportButton } from '../features/backup';
 import { strings } from '../lib/strings';
 
 const LINKS = [
@@ -11,13 +12,9 @@ const LINKS = [
 ];
 
 export function MorePage() {
-  const { userId } = useAuth();
-  const me = useMembers().data?.find((member) => member.id === userId);
-
   return (
     <>
-      <h1 className="text-3xl">{strings.nav.more}</h1>
-      <p className="mb-3">{me?.display_name}</p>
+      <h1 className="mb-3 text-3xl">{strings.nav.more}</h1>
       <ul className="mb-4 grid gap-3">
         {LINKS.map(({ to, label }) => (
           <li key={to}>
@@ -30,6 +27,8 @@ export function MorePage() {
           </li>
         ))}
       </ul>
+      <DisplayNameForm />
+      <ExportButton />
       <Button variant="secondary" className="w-full" onClick={() => void signOut()}>
         {strings.nav.signOut}
       </Button>

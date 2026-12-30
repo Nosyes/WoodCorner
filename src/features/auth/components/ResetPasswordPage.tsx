@@ -2,12 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '../../../components/ui/Button';
+import { Notice } from '../../../components/ui/Notice';
 import { TextField } from '../../../components/ui/TextField';
 import { errorMessage } from '../../../lib/errors';
 import { strings } from '../../../lib/strings';
 import { useUpdatePassword } from '../api/authApi';
 import { useAuth } from '../AuthContext';
-import { AuthCard, Notice } from './AuthCard';
+import { AuthCard } from './AuthCard';
 
 const schema = z.object({ password: z.string().min(8, strings.auth.passwordTooShort) });
 

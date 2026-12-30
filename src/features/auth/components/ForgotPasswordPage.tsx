@@ -3,11 +3,12 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router';
 import { z } from 'zod';
 import { Button } from '../../../components/ui/Button';
+import { Notice } from '../../../components/ui/Notice';
 import { TextField } from '../../../components/ui/TextField';
 import { errorMessage } from '../../../lib/errors';
 import { strings } from '../../../lib/strings';
 import { useRequestPasswordReset } from '../api/authApi';
-import { AuthCard, Notice } from './AuthCard';
+import { AuthCard } from './AuthCard';
 
 const schema = z.object({ email: z.string().trim().pipe(z.email(strings.auth.emailInvalid)) });
 

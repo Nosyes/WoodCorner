@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { initialAuthRedirect, supabase } from '../../../lib/supabase';
 
 export { initialAuthRedirect };
@@ -56,5 +56,16 @@ export function useMembers() {
       if (error) throw error;
       return data;
     },
+  });
+}
+
+export function useUpdateDisplayName() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (name: string) => {
+      const { error } = await supabase.rpc('update_display_name', { p_name: name });
+      if (error) throw error;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: membersKey }),
   });
 }

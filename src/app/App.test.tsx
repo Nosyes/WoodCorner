@@ -98,7 +98,7 @@ test('F0: đăng xuất được từ màn Thêm', async () => {
   fake.state.session = { user: { id: 'a' } };
   window.location.hash = '#/them';
   render(<App />);
-  expect(await screen.findByText('An')).toBeInTheDocument();
+  expect(await screen.findByDisplayValue('An')).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: strings.nav.signOut }));
   expect(await screen.findByLabelText(strings.auth.email)).toBeInTheDocument();
 });
