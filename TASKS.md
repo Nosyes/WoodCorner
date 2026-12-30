@@ -21,12 +21,12 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 - [x] **T1.1** Bộ UI dùng chung (`components/ui`): Button, Card, Tag theo bậc, Sheet, Dialog, EmptyState có Anh Bếp, `DishArt` theo category (lấy hình từ prototype).
   Xong khi: có trang `#/ui` chỉ hiện ở `?debug=1` để xem các thành phần.
 - [x] **T1.2** DB: `save_dish`, `set_dish_status`, `update_display_name` + test MA-01..03.
-- [ ] **T1.3** F1 giao diện đầy đủ.
-- [ ] **T1.4** DB: `is_special_day`, `tier_of`, `save_holiday`, `delete_holiday`, `import_holidays`; giao diện Ngày lễ (F8).
+- [x] **T1.3** F1 giao diện đầy đủ.
+- [x] **T1.4** DB: `is_special_day`, `tier_of`, `save_holiday`, `delete_holiday`, `import_holidays`; giao diện Ngày lễ (F8).
 - [x] **T1.5** DB: `suggest_menus`, `save_menus` (+ `_save_menus_core`) + test TD-01..09.
-- [ ] **T1.6** F2 giao diện: Lịch theo tuần, tạo thủ công, random, bảng chọn khi trùng, nhắc TD-02. Chưa có nút gửi mail.
-- [ ] **T1.7** DB `export_all` + nút Xuất dữ liệu.
-- [ ] **T1.8** Playwright luồng 1 và 2 (`docs/08-kiem-thu.md` mục 3).
+- [x] **T1.6** F2 giao diện: Lịch theo tuần, tạo thủ công, random, bảng chọn khi trùng, nhắc TD-02. Chưa có nút gửi mail.
+- [x] **T1.7** DB `export_all` + nút Xuất dữ liệu.
+- [x] **T1.8** Playwright luồng 1 và 2 (`docs/08-kiem-thu.md` mục 3).
 
 ## Giai đoạn 2 – Hai người phối hợp
 

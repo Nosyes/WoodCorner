@@ -17,3 +17,10 @@
 | T0.7 | Hình vẽ SVG giữ mã màu trong `components/ui/art/` | Màu là một phần của hình, chép nguyên từ prototype; CD-04 vẫn áp cho component. |
 | T0.7 | Số chưa đọc trên chuông làm ở T2.5 | Chưa có sự kiện nào trước giai đoạn 2. |
 | T0.7 | CI so `database.types.ts` với kết quả `supabase gen types` | Đổi schema mà quên sinh lại kiểu thì CI báo. |
+| T1.1 | `#/ui` mở bằng `?debug=1` đặt trước dấu `#`, không cần đăng nhập | Trang chỉ có hình và nút mẫu, không có dữ liệu. |
+| T1.2 | Nguyên liệu trùng tên trong một món: cùng đơn vị thì cộng số lượng, khác đơn vị thì giữ dòng đầu | Tài liệu chỉ nói "gộp". |
+| T1.4 | Thêm ngày lễ trùng ngày trả `VALIDATION` với `reason: duplicate` | Bảng `holidays` chỉ cho một dòng mỗi ngày. |
+| T1.5 | Hai phần tử trong cùng `save_menus` trùng nhau: phần tử đứng trước được coi là "cũ", `menu_id` là `null` | Để dùng chung một cách chọn giữ cũ hay lấy mới. |
+| T1.5 | Bật Special mà chưa có món Special nào thì gợi ý bữa thường và kèm cảnh báo | Không để trống ngày đó. |
+| T1.6 | Đổi một buổi đã có món cũng đi qua bảng chọn trùng | Đúng TD-06, tránh ghi đè nhầm món người kia vừa xếp. |
+| T1.8 | CI chạy Playwright theo từng khung hình trên hai máy song song | Mỗi khung có DB riêng, kết quả sớm hơn. |

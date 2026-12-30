@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Các job độc lập nên chạy song song. Job e2e thêm ở T1.8.
+  # Các job độc lập nên chạy song song.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -72,3 +72,31 @@ jobs:
         run: |
           log=$(tail -n 40 db-test.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=db job::$log"
+
+  # Mỗi khung hình chạy trên một máy với DB riêng, song song với nhau.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mobile, desktop]
+    steps:
+      - name: Reserve Supabase ports
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start Supabase and install browser
+        run: |
+          npx playwright install --with-deps chromium &
+          npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          wait $!
+      - name: Run flows
+        run: |
+          eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|PUBLISHABLE_KEY)=')"
+          export VITE_SUPABASE_URL="$API_URL" VITE_SUPABASE_ANON_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          npm run e2e -- --project=${{ matrix.project }}
