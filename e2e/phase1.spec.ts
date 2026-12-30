@@ -47,18 +47,19 @@ test('luồng 1 và 2: thêm món, lưu thực đơn trưa, tạo lại thì ch�
   await page.getByRole('dialog').getByRole('button', { name: 'Đóng' }).last().click();
   await expect(day.getByRole('link', { name: dishName })).toBeVisible();
 
-  // Tạo lại cùng buổi bằng Random: phải chọn
+  // Tạo lại cùng buổi với món khác: phải chọn
   await day.getByRole('button', { name: /Đổi Trưa/ }).click();
   await page.getByRole('button', { name: `Bỏ món ${dishName}` }).click();
-  await page.getByRole('button', { name: 'Random', exact: true }).click();
-  await expect(page.getByRole('button', { name: /^Bỏ món/ })).toHaveCount(3);
+  await page.getByRole('button', { name: '+ Thêm món' }).click();
+  await page.getByRole('button', { name: 'Canh bí đỏ' }).click();
+  await page.getByRole('button', { name: 'Xong' }).click();
   await page.getByRole('button', { name: 'Lưu thực đơn' }).click();
   await expect(page.getByRole('heading', { name: 'Trùng thực đơn đã có' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Lưu thực đơn' })).toBeDisabled();
   await page.getByRole('radio', { name: /Lấy mới/ }).check();
   await page.getByRole('button', { name: 'Lưu thực đơn' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Đóng' }).last().click();
-  await expect(day.getByRole('button', { name: /Đổi Trưa/ })).toBeVisible();
+  await expect(day.getByRole('link', { name: 'Canh bí đỏ' })).toBeVisible();
   await expect(day.getByRole('link', { name: dishName })).toHaveCount(0);
 });
 
