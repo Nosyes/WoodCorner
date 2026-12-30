@@ -599,8 +599,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      _add_event: {
+        Args: {
+          p_entity_id: string
+          p_entity_type: string
+          p_event: string
+          p_mail: boolean
+          p_payload: Json
+          p_recipient: string
+        }
+        Returns: string
+      }
       _clean: { Args: { p_text: string }; Returns: string }
       _fail: { Args: { p_code: string; p_detail?: Json }; Returns: undefined }
+      _lock_proposal: {
+        Args: { p_id: string }
+        Returns: {
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          id: string
+          payload: NonNullable<Json>
+          reject_reason: string | null
+          result_ids: string[]
+          reviewer_id: string
+          status: string
+          type: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "proposals"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      _lock_received_list: {
+        Args: { p_list_id: string }
+        Returns: {
+          created_at: string
+          created_by: string
+          date_from: string | null
+          date_to: string | null
+          id: string
+          recipient_id: string
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "shopping_lists"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       _parse_menus: {
         Args: { p_menus: Json }
         Returns: {
@@ -610,7 +660,12 @@ export type Database = {
           slot: Database["public"]["Enums"]["meal_slot"]
         }[]
       }
+      _proposal_summary: {
+        Args: { p_payload: Json; p_type: string }
+        Returns: Json
+      }
       _require_member: { Args: Record<PropertyKey, never>; Returns: undefined }
+      _require_partner: { Args: Record<PropertyKey, never>; Returns: string }
       _save_dish_core: {
         Args: { p_actor: string; p_dish: Json }
         Returns: string
@@ -634,13 +689,35 @@ export type Database = {
       _steps: { Args: { p_steps: Json }; Returns: string[] }
       _today: { Args: Record<PropertyKey, never>; Returns: string }
       _validate_dish: { Args: { p_dish: Json }; Returns: undefined }
+      cancel_proposal: { Args: { p_id: string }; Returns: undefined }
+      create_proposal: {
+        Args: { p_payload: Json; p_type: string }
+        Returns: Json
+      }
+      create_shopping_list: {
+        Args: { p_from?: string; p_items: Json; p_to?: string }
+        Returns: Json
+      }
       delete_holiday: { Args: { p_id: string }; Returns: undefined }
       export_all: { Args: Record<PropertyKey, never>; Returns: Json }
       import_holidays: { Args: { p_rows: Json }; Returns: number }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_special_day: { Args: { d: string }; Returns: boolean }
+      mark_events_read: { Args: { p_ids: string[] }; Returns: undefined }
+      mark_list_seen: { Args: { p_list_id: string }; Returns: undefined }
+      mark_proposal_seen: { Args: { p_id: string }; Returns: undefined }
       other_member: { Args: Record<PropertyKey, never>; Returns: string }
       ping: { Args: Record<PropertyKey, never>; Returns: number }
+      request_resend: { Args: { p_event_id: string }; Returns: undefined }
+      review_proposal: {
+        Args: {
+          p_decision: string
+          p_id: string
+          p_reason?: string
+          p_resolutions?: Json
+        }
+        Returns: Json
+      }
       save_dish: { Args: { p_dish: Json }; Returns: string }
       save_holiday: {
         Args: { p_date: string; p_id: string; p_name: string; p_source: string }
@@ -654,6 +731,11 @@ export type Database = {
         Args: { p_confirm?: boolean; p_id: string; p_status: string }
         Returns: Json
       }
+      share_menus: { Args: { p_menu_ids: string[] }; Returns: string }
+      shopping_suggestions: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       suggest_menus: {
         Args: {
           p_dates: string[]
@@ -665,6 +747,10 @@ export type Database = {
       tier_of: {
         Args: { c: Database["public"]["Enums"]["dish_category"] }
         Returns: Database["public"]["Enums"]["gacha_tier"]
+      }
+      toggle_bought: {
+        Args: { p_item_id: string; p_value: boolean }
+        Returns: string
       }
       update_display_name: { Args: { p_name: string }; Returns: undefined }
     }

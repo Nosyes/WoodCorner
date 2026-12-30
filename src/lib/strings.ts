@@ -188,7 +188,7 @@ export const strings = {
     SPECIAL_NOT_ALLOWED: 'Món Special chỉ xếp được cho cả ngày thứ Bảy, Chủ nhật hoặc ngày lễ.',
     NOT_ENOUGH_ROLLS: 'Không đủ mắt long lanh. Mai có lượt mới nha.',
     NOT_REVIEWER: 'Đề xuất này phải để người kia duyệt.',
-    NOT_OWNER: 'Chỉ người gửi mới huỷ được đề xuất này.',
+    NOT_OWNER: 'Việc này phải để người kia làm.',
     PROPOSAL_CLOSED: 'Đề xuất này đã xong rồi, không đổi được nữa.',
     DATE_PASSED: 'Ngày của thực đơn đã qua nên không duyệt được.',
     INVALID_LOGIN: 'Email hoặc mật khẩu chưa đúng',
