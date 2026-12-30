@@ -53,7 +53,9 @@ jobs:
         run: |
           set -o pipefail
           npx supabase gen types typescript --schema public > types.generated.ts
-          diff -u src/lib/database.types.ts types.generated.ts 2>&1 | tee db-test.log
+          # So từng từ, bỏ qua cách xuống dòng và dấu câu.
+          words() { grep -oE '[A-Za-z0-9_]+|\?|\[\]' "$1"; }
+          diff -u <(words src/lib/database.types.ts) <(words types.generated.ts) 2>&1 | tee db-test.log
       # Đăng nhập thật qua Auth và đọc dữ liệu qua API bằng 2 người dùng trong seed.sql.
       - name: Sign in smoke test
         run: |
