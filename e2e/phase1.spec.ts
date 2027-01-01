@@ -99,7 +99,16 @@ test('không cuộn ngang ở 320 px', async ({ page }) => {
   await page.goto('#/dang-nhap');
   await expectNoSideScroll(page);
   await signIn(page, PEOPLE.an);
-  for (const path of ['lich', 'mon-an', 'rung-rinh', 'de-xuat', 'them', 'ngay-le']) {
+  for (const path of [
+    'lich',
+    'mon-an',
+    'rung-rinh',
+    'de-xuat',
+    'can-mua',
+    'thong-bao',
+    'them',
+    'ngay-le',
+  ]) {
     await page.goto(`#/${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.waitForLoadState('networkidle');

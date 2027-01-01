@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { CATEGORIES, SLOT_ORDER, type DishCategory, type MealSlot } from '../../../lib/catalog';
 import { addDays } from '../../../lib/dates';
 import { supabase } from '../../../lib/supabase';
+import { useDeliverMail } from '../../notifications';
 
 export interface Menu {
   id: string;
@@ -69,7 +70,7 @@ export function useSuggestMenus() {
   });
 }
 
-const conflict = z.object({
+export const menuConflictSchema = z.object({
   ...menuKey,
   existing: z.array(
     z.object({
@@ -79,10 +80,10 @@ const conflict = z.object({
     }),
   ),
 });
-export type MenuConflict = z.infer<typeof conflict>;
+export type MenuConflict = z.infer<typeof menuConflictSchema>;
 
 const saveResult = z.discriminatedUnion('status', [
-  z.object({ status: z.literal('conflict'), conflicts: z.array(conflict) }),
+  z.object({ status: z.literal('conflict'), conflicts: z.array(menuConflictSchema) }),
   z.object({
     status: z.literal('saved'),
     menu_ids: z.array(z.string()),
@@ -117,5 +118,18 @@ export function useSaveMenus() {
     },
     // Lỗi cũng tải lại, vì có thể người kia vừa xoá món hoặc đổi thực đơn.
     onSettled: () => queryClient.invalidateQueries(),
+  });
+}
+
+/** Báo cho người còn lại về các thực đơn vừa lưu, kèm mail. */
+export function useShareMenus() {
+  const deliver = useDeliverMail();
+  return useMutation({
+    mutationFn: async (menuIds: string[]) => {
+      const { data, error } = await supabase.rpc('share_menus', { p_menu_ids: menuIds });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: deliver,
   });
 }

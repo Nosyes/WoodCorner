@@ -53,7 +53,13 @@ export type DishInput = z.output<typeof dishFormSchema>;
 
 export const emptyIngredient = { name: '', quantity: '', unit: '' };
 
-export function toFormValues(dish?: Dish): DishFormValues {
+/** Nội dung món, không phụ thuộc món đã lưu hay mới là đề xuất. */
+export type DishContent = Pick<
+  Dish,
+  'name' | 'category' | 'ingredients' | 'prepSteps' | 'cookingSteps'
+>;
+
+export function toFormValues(dish?: DishContent): DishFormValues {
   const toSteps = (rows: string[] = []) => rows.map((row) => ({ text: row }));
   return {
     name: dish?.name ?? '',

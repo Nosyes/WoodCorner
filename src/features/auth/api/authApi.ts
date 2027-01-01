@@ -69,3 +69,9 @@ export function useUpdateDisplayName() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: membersKey }),
   });
 }
+
+/** Tra tên hiển thị theo id. */
+export function useMemberName(): (id: string) => string {
+  const members = useMembers();
+  return (id) => members.data?.find((member) => member.id === id)?.display_name ?? '';
+}

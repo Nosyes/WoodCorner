@@ -1,5 +1,6 @@
-import { Link, NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import { Icon, type IconName } from '../components/ui/icons';
+import { BellLink } from '../features/notifications';
 import { strings } from '../lib/strings';
 
 const TABS: { to: string; label: string; icon: IconName }[] = [
@@ -15,13 +16,7 @@ export function AppLayout() {
     <div className="mx-auto flex min-h-dvh max-w-app flex-col">
       <header className="flex items-center justify-between px-4 pt-3">
         <span className="font-title text-xl font-extrabold">{strings.appName}</span>
-        <Link
-          to="/thong-bao"
-          aria-label={strings.nav.notifications}
-          className="grid size-11 place-items-center rounded-full bg-card shadow-sm"
-        >
-          <Icon name="bell" />
-        </Link>
+        <BellLink />
       </header>
       <main className="flex-1 px-4 pt-3 pb-28">
         <Outlet />

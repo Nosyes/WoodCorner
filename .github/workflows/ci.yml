@@ -116,8 +116,9 @@ jobs:
       - run: npm ci
       - name: Start Supabase and install browser
         run: |
+          echo 'MAIL_DRY_RUN=1' > supabase/functions/.env
           npx playwright install --with-deps chromium &
-          npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
+          npx supabase start -x realtime,storage-api,imgproxy,mailpit,postgres-meta,studio,logflare,vector,supavisor
           wait $!
       - name: Run flows
         run: |

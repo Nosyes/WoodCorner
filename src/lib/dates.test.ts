@@ -1,5 +1,14 @@
 import { expect, test } from 'vitest';
-import { addDays, isIsoDate, isWeekend, longDate, startOfWeek, today, weekDates } from './dates';
+import {
+  addDays,
+  dateTime,
+  isIsoDate,
+  isWeekend,
+  longDate,
+  startOfWeek,
+  today,
+  weekDates,
+} from './dates';
 
 test('hôm nay theo giờ Việt Nam lúc 23:30 và 00:30', () => {
   expect(today(new Date('2027-01-04T23:30:00+07:00'))).toBe('2027-01-04');
@@ -24,4 +33,8 @@ test('chỉ nhận ngày có thật', () => {
   expect(isIsoDate('2027-02-28')).toBe(true);
   expect(isIsoDate('2027-02-30')).toBe(false);
   expect(isIsoDate('6/2/2027')).toBe(false);
+});
+
+test('giờ của sự kiện hiện theo giờ Việt Nam', () => {
+  expect(dateTime('2027-03-01T17:30:00+00:00')).toBe('00:30 02/03');
 });

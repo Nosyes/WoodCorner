@@ -11,7 +11,7 @@ import { longDate } from '../../../lib/dates';
 import { errorMessage } from '../../../lib/errors';
 import { strings } from '../../../lib/strings';
 import { useDishes, useSetDishStatus, type Dish } from '../api/dishesApi';
-import { formatQuantity } from '../dishSchema';
+import { DishBody } from './DishBody';
 import { DishForm } from './DishForm';
 
 const text = strings.dishes;
@@ -63,23 +63,7 @@ function DishDetail({ dish }: { dish: Dish }) {
           {!dish.active && <Tag tone="plain">{text.tabDeleted}</Tag>}
         </div>
       </Card>
-      <Card>
-        <h2 className="mb-1 text-xl">{text.ingredients}</h2>
-        <ul>
-          {dish.ingredients.map((item) => (
-            <li key={item.name} className="flex justify-between gap-3 border-b border-kitchen py-2">
-              <span className="min-w-0 break-words">{item.name}</span>
-              <span>
-                {[item.quantity === null ? null : formatQuantity(item.quantity), item.unit]
-                  .filter(Boolean)
-                  .join(' ')}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Card>
-      <Steps title={text.prepSteps} steps={dish.prepSteps} />
-      <Steps title={text.cookingSteps} steps={dish.cookingSteps} />
+      <DishBody dish={dish} />
       {setStatus.error && <Notice>{errorMessage(setStatus.error)}</Notice>}
       <div className="flex gap-3">
         {dish.active ? (
@@ -121,21 +105,5 @@ function DishDetail({ dish }: { dish: Dish }) {
         </Dialog>
       )}
     </>
-  );
-}
-
-function Steps({ title, steps }: { title: string; steps: string[] }) {
-  if (steps.length === 0) return null;
-  return (
-    <Card>
-      <h2 className="mb-1 text-xl">{title}</h2>
-      <ol className="list-inside list-decimal">
-        {steps.map((step, index) => (
-          <li key={index} className="py-1 break-words">
-            {step}
-          </li>
-        ))}
-      </ol>
-    </Card>
   );
 }

@@ -9,6 +9,14 @@ export interface Draft {
   warnings: SuggestionWarning[];
 }
 
+/** Dạng mà các hàm DB nhận. */
+export const toMenuInput = ({ date, slot, dishIds }: Omit<Draft, 'warnings'>) => ({
+  meal_date: date,
+  slot,
+  dish_ids: dishIds,
+});
+export type MenuInput = ReturnType<typeof toMenuInput>;
+
 export const draftKey = ({ date, slot }: { date: string; slot: MealSlot }) => `${date}|${slot}`;
 
 /** Bữa trống cho từng ngày và buổi. Bật Special thì ngày hợp lệ dùng buổi cả ngày (TD-04). */

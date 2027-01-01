@@ -10,15 +10,24 @@ import { draftKey, type Draft } from '../drafts';
 const text = strings.menus;
 
 interface ConflictStepProps {
+  /** Chữ trên nút cuối, mặc định là lưu. */
+  doneLabel?: string;
   conflicts: MenuConflict[];
-  drafts: Draft[];
+  drafts: Omit<Draft, 'warnings'>[];
   pending: boolean;
   onBack: () => void;
   onDone: (choices: Resolution[]) => void;
 }
 
 /** TD-06, TD-07: thực đơn cũ và mới cạnh nhau, chọn riêng từng buổi. */
-export function ConflictStep({ conflicts, drafts, pending, onBack, onDone }: ConflictStepProps) {
+export function ConflictStep({
+  conflicts,
+  drafts,
+  pending,
+  onBack,
+  onDone,
+  doneLabel = text.save,
+}: ConflictStepProps) {
   const dishes = useDishes();
   const [choices, setChoices] = useState<Record<string, Resolution['keep']>>({});
   const nameOf = (id: string) => dishes.data?.find((dish) => dish.id === id)?.name ?? '';
@@ -92,7 +101,7 @@ export function ConflictStep({ conflicts, drafts, pending, onBack, onDone }: Con
           disabled={decided.length < conflicts.length || pending}
           onClick={() => onDone(decided)}
         >
-          {text.save}
+          {doneLabel}
         </Button>
       </div>
     </>

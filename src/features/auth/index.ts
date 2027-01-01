@@ -1,4 +1,4 @@
-export { signOut, useMembers } from './api/authApi';
+export { signOut, useMemberName, useMembers } from './api/authApi';
 export { useAuth } from './AuthContext';
 export { AuthProvider } from './AuthProvider';
 export { DisplayNameForm } from './components/DisplayNameForm';

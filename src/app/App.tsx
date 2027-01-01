@@ -5,9 +5,12 @@ import { AuthProvider, ForgotPasswordPage, LoginPage, RequireMember } from '../f
 import { LoadingState } from '../components/ui/states';
 import { isDebug } from '../lib/debug';
 import { HolidaysPage } from '../features/holidays';
-import { CalendarPage } from '../features/menus';
+import { NotificationsPage } from '../features/notifications';
+import { ProposalDetailPage, ProposalsPage } from '../features/proposals';
+import { ShoppingDetailPage, ShoppingPage } from '../features/shopping';
 import { DishDetailPage, DishesPage } from '../features/dishes';
 import { strings } from '../lib/strings';
+import { CalendarRoute } from './CalendarRoute';
 import { AppLayout } from './AppLayout';
 import { MorePage } from './MorePage';
 import { PlaceholderPage } from './PlaceholderPage';
@@ -37,13 +40,15 @@ export function App() {
             <Route path="/quen-mat-khau" element={<ForgotPasswordPage />} />
             <Route element={<RequireMember />}>
               <Route element={<AppLayout />}>
-                <Route path="/lich" element={<CalendarPage />} />
+                <Route path="/lich" element={<CalendarRoute />} />
                 <Route path="/mon-an" element={<DishesPage />} />
                 <Route path="/mon-an/:id" element={<DishDetailPage />} />
                 <Route path="/rung-rinh" element={<PlaceholderPage title={nav.gacha} />} />
-                <Route path="/de-xuat/:id?" element={<PlaceholderPage title={nav.proposals} />} />
-                <Route path="/can-mua/:id?" element={<PlaceholderPage title={nav.shopping} />} />
-                <Route path="/thong-bao" element={<PlaceholderPage title={nav.notifications} />} />
+                <Route path="/de-xuat" element={<ProposalsPage />} />
+                <Route path="/de-xuat/:id" element={<ProposalDetailPage />} />
+                <Route path="/can-mua" element={<ShoppingPage />} />
+                <Route path="/can-mua/:id" element={<ShoppingDetailPage />} />
+                <Route path="/thong-bao" element={<NotificationsPage />} />
                 <Route path="/dashboard" element={<PlaceholderPage title={nav.dashboard} />} />
                 <Route path="/ngay-le" element={<HolidaysPage />} />
                 <Route path="/them" element={<MorePage />} />

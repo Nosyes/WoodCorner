@@ -56,3 +56,20 @@ export const shortDate = (date: IsoDate): string => `${date.slice(8, 10)}/${date
 
 /** 'Thứ Ba, 02/03' */
 export const longDate = (date: IsoDate): string => `${weekdayName(date)}, ${shortDate(date)}`;
+
+const vietnamTime = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  hour: '2-digit',
+  minute: '2-digit',
+  day: '2-digit',
+  month: '2-digit',
+  hourCycle: 'h23',
+});
+
+/** '19:05 02/03' theo giờ Việt Nam, từ mốc thời gian của DB. */
+export function dateTime(timestamp: string): string {
+  const parts = new Map(
+    vietnamTime.formatToParts(new Date(timestamp)).map(({ type, value }) => [type, value]),
+  );
+  return `${parts.get('hour')}:${parts.get('minute')} ${parts.get('day')}/${parts.get('month')}`;
+}

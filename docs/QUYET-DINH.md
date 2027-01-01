@@ -28,3 +28,10 @@
 | T2.1 | `request_resend` không làm gì với mail đã gửi | Tránh gửi trùng. |
 | T2.2 | Danh sách cần mua dùng lỗi `NOT_OWNER` khi không phải người nhận | Bảng mã lỗi không có mã riêng cho việc này. |
 | T2.3 | Trong lúc gửi, `mail_error` tạm là `SENDING` | Hai lần gọi cùng lúc chỉ gửi một mail. Bấm "Gửi lại" sẽ xoá dấu này. |
+
+## Giai đoạn 2: giao diện
+
+- Mail gửi ngầm ngay sau khi lưu. Mail lỗi không làm hỏng việc vừa làm; trạng thái và nút "Gửi lại" nằm ở Thông báo, tab "Mail mình gửi".
+- Chuông tải lại mỗi phút, không dùng Realtime.
+- `CalendarRoute` trong `src/app` nối Lịch với Đề xuất để hai chức năng không import vòng (CD-03).
+- Mở đề xuất hay danh sách thì thông báo của nó tự chuyển thành đã đọc.

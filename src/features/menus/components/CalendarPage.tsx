@@ -18,12 +18,13 @@ import {
 } from '../../../lib/dates';
 import { strings } from '../../../lib/strings';
 import { useWeekMenus, type Menu } from '../api/menusApi';
+import type { MenuInput } from '../drafts';
 import { useSpecialDays } from '../useSpecialDays';
 import { MenuEditor, type EditorStart } from './MenuEditor';
 
 const text = strings.menus;
 
-export function CalendarPage() {
+export function CalendarPage({ onPropose }: { onPropose: (menus: MenuInput[]) => Promise<void> }) {
   const [params, setParams] = useSearchParams();
   const asked = params.get('tuan') ?? '';
   const start = startOfWeek(isIsoDate(asked) ? asked : today());
@@ -92,7 +93,9 @@ export function CalendarPage() {
           ))}
         </>
       )}
-      {editor && <MenuEditor start={editor} onClose={() => setEditor(null)} />}
+      {editor && (
+        <MenuEditor start={editor} onPropose={onPropose} onClose={() => setEditor(null)} />
+      )}
     </div>
   );
 }

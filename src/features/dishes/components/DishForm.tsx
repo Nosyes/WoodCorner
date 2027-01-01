@@ -14,21 +14,54 @@ import {
   dishFormSchema,
   emptyIngredient,
   toFormValues,
+  type DishContent,
   type DishFormValues,
   type DishInput,
 } from '../dishSchema';
 
 const text = strings.dishes;
 
-interface DishFormProps {
-  /** Có thì sửa món này, không thì thêm món mới. */
-  dish?: Dish;
+/** Thêm món mới, hoặc sửa `dish`. */
+export function DishForm({ dish, onClose }: { dish?: Dish; onClose: () => void }) {
+  const save = useSaveDish();
+  return (
+    <DishFormSheet
+      title={dish ? text.editTitle : text.add}
+      submitLabel={text.save}
+      initial={dish}
+      editingId={dish?.id}
+      pending={save.isPending}
+      error={save.error}
+      onSubmit={(values) => save.mutate({ ...values, id: dish?.id }, { onSuccess: onClose })}
+      onClose={onClose}
+    />
+  );
+}
+
+interface DishFormSheetProps {
+  title: string;
+  submitLabel: string;
+  initial?: DishContent | undefined;
+  /** Món đang sửa, để không báo trùng tên với chính nó. */
+  editingId?: string | undefined;
+  pending: boolean;
+  error: unknown;
+  onSubmit: (dish: DishInput) => void;
   onClose: () => void;
 }
 
-export function DishForm({ dish, onClose }: DishFormProps) {
+/** Form món ăn dùng chung cho lưu món (F1) và đề xuất món (F3). */
+export function DishFormSheet({
+  title,
+  submitLabel,
+  initial,
+  editingId,
+  pending,
+  error,
+  onSubmit,
+  onClose,
+}: DishFormSheetProps) {
   const listId = useId();
-  const save = useSaveDish();
   const dishes = useDishes();
   const ingredientNames = useIngredientNames();
   const { control, register, handleSubmit, formState } = useForm<
@@ -37,7 +70,7 @@ export function DishForm({ dish, onClose }: DishFormProps) {
     DishInput
   >({
     resolver: zodResolver(dishFormSchema),
-    defaultValues: toFormValues(dish),
+    defaultValues: toFormValues(initial),
   });
   const ingredients = useFieldArray({ control, name: 'ingredients' });
   const { errors } = formState;
@@ -46,19 +79,15 @@ export function DishForm({ dish, onClose }: DishFormProps) {
   const duplicated =
     name !== '' &&
     dishes.data?.some(
-      (other) => other.active && other.id !== dish?.id && normalizeName(other.name) === name,
+      (other) => other.active && other.id !== editingId && normalizeName(other.name) === name,
     );
 
   return (
-    <Sheet title={dish ? text.editTitle : text.add} onClose={onClose}>
+    <Sheet title={title} onClose={onClose}>
       <form
         noValidate
         className="grid gap-5"
-        onSubmit={(event) =>
-          void handleSubmit((values) =>
-            save.mutate({ ...values, id: dish?.id }, { onSuccess: onClose }),
-          )(event)
-        }
+        onSubmit={(event) => void handleSubmit(onSubmit)(event)}
       >
         <div className="grid gap-2">
           <TextField label={text.name} error={errors.name?.message} {...register('name')} />
@@ -128,9 +157,9 @@ export function DishForm({ dish, onClose }: DishFormProps) {
         <StepsField control={control} name="prep_steps" title={text.prepSteps} />
         <StepsField control={control} name="cooking_steps" title={text.cookingSteps} />
 
-        {save.error && <Notice>{errorMessage(save.error)}</Notice>}
-        <Button type="submit" disabled={save.isPending}>
-          {text.save}
+        {error ? <Notice>{errorMessage(error)}</Notice> : null}
+        <Button type="submit" disabled={pending}>
+          {submitLabel}
         </Button>
       </form>
     </Sheet>

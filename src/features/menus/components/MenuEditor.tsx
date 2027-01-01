@@ -1,3 +1,4 @@
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { Chips } from '../../../components/ui/Chips';
@@ -9,12 +10,20 @@ import { errorMessage } from '../../../lib/errors';
 import { strings } from '../../../lib/strings';
 import {
   useSaveMenus,
+  useShareMenus,
   useSuggestMenus,
   type MenuConflict,
   type Resolution,
   type SavedMenus,
 } from '../api/menusApi';
-import { canSave, createDrafts, draftKey, type Draft } from '../drafts';
+import {
+  canSave,
+  createDrafts,
+  draftKey,
+  toMenuInput,
+  type Draft,
+  type MenuInput,
+} from '../drafts';
 import { useSpecialDays } from '../useSpecialDays';
 import { ConflictStep } from './ConflictStep';
 import { DraftCard } from './DraftCard';
@@ -23,24 +32,36 @@ const text = strings.menus;
 
 export type EditorStart =
   | { kind: 'plan'; week: string[]; dates: string[] }
-  | { kind: 'meal'; date: string; slot: MealSlot; dishIds: string[] };
+  | { kind: 'meal'; date: string; slot: MealSlot; dishIds: string[] }
+  | { kind: 'drafts'; drafts: Draft[] };
+
+interface MenuEditorProps {
+  start: EditorStart;
+  /** Gửi cùng nội dung cho người kia duyệt thay vì lưu ngay (F3). */
+  onPropose: (menus: MenuInput[]) => Promise<void>;
+  /** Chỉ đề xuất, không có nút lưu. */
+  proposeOnly?: boolean;
+  onClose: () => void;
+}
 
 const toggle = <T,>(items: T[], item: T): T[] =>
   items.includes(item) ? items.filter((other) => other !== item) : [...items, item];
 
 /** Soạn thực đơn: chọn ngày và buổi, chọn món, xử lý trùng, rồi báo đã lưu. */
-export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: () => void }) {
+export function MenuEditor({ start, onPropose, proposeOnly = false, onClose }: MenuEditorProps) {
   const { isSpecialDay } = useSpecialDays();
   const suggest = useSuggestMenus();
   const save = useSaveMenus();
-  const [dates, setDates] = useState(start.kind === 'plan' ? start.dates : [start.date]);
+  const share = useShareMenus();
+  const propose = useMutation({ mutationFn: onPropose });
+  const [dates, setDates] = useState(start.kind === 'plan' ? start.dates : []);
   const [slots, setSlots] = useState<MealSlot[]>(['sang', 'trua', 'toi']);
   const [special, setSpecial] = useState(false);
-  const [drafts, setDrafts] = useState<Draft[] | null>(
-    start.kind === 'meal'
-      ? [{ date: start.date, slot: start.slot, dishIds: start.dishIds, warnings: [] }]
-      : null,
-  );
+  const [drafts, setDrafts] = useState<Draft[] | null>(() => {
+    if (start.kind === 'plan') return null;
+    if (start.kind === 'drafts') return start.drafts;
+    return [{ date: start.date, slot: start.slot, dishIds: start.dishIds, warnings: [] }];
+  });
   const [randomized, setRandomized] = useState(false);
   const [resolutions, setResolutions] = useState<Resolution[]>([]);
   const [conflicts, setConflicts] = useState<MenuConflict[] | null>(null);
@@ -90,11 +111,7 @@ export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: ()
   const submit = (menus: Draft[], decided: Resolution[]) =>
     save.mutate(
       {
-        menus: menus.map(({ date, slot, dishIds }) => ({
-          meal_date: date,
-          slot,
-          dish_ids: dishIds,
-        })),
+        menus: menus.map(toMenuInput),
         resolutions: decided,
         source: randomized ? 'random' : 'manual',
       },
@@ -107,6 +124,15 @@ export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: ()
       },
     );
 
+  if (propose.isSuccess) {
+    return (
+      <Sheet title={strings.proposals.sentTitle} onClose={onClose}>
+        <p role="status">{strings.proposals.sentBody}</p>
+        <Button onClick={onClose}>{strings.common.close}</Button>
+      </Sheet>
+    );
+  }
+
   if (saved) {
     return (
       <Sheet title={text.savedTitle} onClose={onClose}>
@@ -114,6 +140,19 @@ export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: ()
           {saved.menu_ids.length > 0 && <p>{text.savedBody(saved.menu_ids.length)}</p>}
           {saved.skipped.length > 0 && <p>{text.skippedBody(saved.skipped.length)}</p>}
         </div>
+        {saved.menu_ids.length > 0 &&
+          (share.isSuccess ? (
+            <p role="status">{text.mailQueued}</p>
+          ) : (
+            <Button
+              variant="secondary"
+              disabled={share.isPending}
+              onClick={() => share.mutate(saved.menu_ids)}
+            >
+              {text.sendMail}
+            </Button>
+          ))}
+        {share.error && <Notice>{errorMessage(share.error)}</Notice>}
         <Button onClick={onClose}>{strings.common.close}</Button>
       </Sheet>
     );
@@ -157,6 +196,16 @@ export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: ()
         ))}
         {suggest.error && <Notice>{errorMessage(suggest.error)}</Notice>}
         {save.error && <Notice>{errorMessage(save.error)}</Notice>}
+        {propose.error && <Notice>{errorMessage(propose.error)}</Notice>}
+        {!proposeOnly && (
+          <Button
+            variant="link"
+            disabled={!canSave(drafts) || propose.isPending}
+            onClick={() => propose.mutate(drafts.map(toMenuInput))}
+          >
+            {text.propose}
+          </Button>
+        )}
         <div className="sticky bottom-0 -mx-4 flex gap-3 bg-bg px-4 py-3">
           {start.kind === 'plan' && (
             <Button variant="secondary" onClick={() => setDrafts(null)}>
@@ -165,10 +214,12 @@ export function MenuEditor({ start, onClose }: { start: EditorStart; onClose: ()
           )}
           <Button
             className="flex-1"
-            disabled={!canSave(drafts) || save.isPending}
-            onClick={() => submit(drafts, [])}
+            disabled={!canSave(drafts) || save.isPending || propose.isPending}
+            onClick={() =>
+              proposeOnly ? propose.mutate(drafts.map(toMenuInput)) : submit(drafts, [])
+            }
           >
-            {text.save}
+            {proposeOnly ? strings.proposals.send : text.save}
           </Button>
         </div>
       </Sheet>
