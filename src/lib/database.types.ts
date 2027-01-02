@@ -708,6 +708,7 @@ export type Database = {
       _steps: { Args: { p_steps: Json }; Returns: string[] }
       _today: { Args: Record<PropertyKey, never>; Returns: string }
       _validate_dish: { Args: { p_dish: Json }; Returns: undefined }
+      _vn_date: { Args: { p_at: string }; Returns: string }
       cancel_proposal: { Args: { p_id: string }; Returns: undefined }
       create_proposal: {
         Args: { p_payload: Json; p_type: string }
@@ -720,6 +721,7 @@ export type Database = {
       delete_holiday: { Args: { p_id: string }; Returns: undefined }
       export_all: { Args: Record<PropertyKey, never>; Returns: Json }
       gacha_today: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_dashboard: { Args: { p_from: string; p_to: string }; Returns: Json }
       import_holidays: { Args: { p_rows: Json }; Returns: number }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_special_day: { Args: { d: string }; Returns: boolean }
