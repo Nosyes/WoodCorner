@@ -41,7 +41,14 @@ export function CountBars({ label, rows }: { label: string; rows: CountRow[] }) 
             tickLine={false}
             tick={TEXT}
           />
-          <Bar dataKey="count" barSize={18} radius={[0, 4, 4, 0]} isAnimationActive={false}>
+          {/* minPointSize: Recharts bỏ luôn con số khi thanh dài 0, mà số 0 cũng cần hiện. */}
+          <Bar
+            dataKey="count"
+            barSize={18}
+            radius={[0, 4, 4, 0]}
+            minPointSize={0.01}
+            isAnimationActive={false}
+          >
             {rows.map((row) => (
               <Cell
                 key={row.label}
