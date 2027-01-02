@@ -16,6 +16,10 @@ import { MorePage } from './MorePage';
 import { PlaceholderPage } from './PlaceholderPage';
 import { createQueryClient } from './queryClient';
 
+// Tách chunk: chỉ tải hoạt ảnh khi mở Rung rinh.
+const GachaPage = lazy(() =>
+  import('../features/gacha').then((feature) => ({ default: feature.GachaPage })),
+);
 const UiGallery = lazy(() => import('./UiGallery'));
 // Nút thử bậc chỉ có khi chạy local (docs/06-giao-dien.md mục 7).
 const GachaLab = import.meta.env.DEV
@@ -57,7 +61,7 @@ export function App() {
                 <Route path="/lich" element={<CalendarRoute />} />
                 <Route path="/mon-an" element={<DishesPage />} />
                 <Route path="/mon-an/:id" element={<DishDetailPage />} />
-                <Route path="/rung-rinh" element={<PlaceholderPage title={nav.gacha} />} />
+                <Route path="/rung-rinh" element={<GachaPage />} />
                 <Route path="/de-xuat" element={<ProposalsPage />} />
                 <Route path="/de-xuat/:id" element={<ProposalDetailPage />} />
                 <Route path="/can-mua" element={<ShoppingPage />} />

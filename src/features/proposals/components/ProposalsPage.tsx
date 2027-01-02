@@ -9,6 +9,7 @@ import { dateTime, shortDate } from '../../../lib/dates';
 import { strings } from '../../../lib/strings';
 import { useAuth, useMemberName } from '../../auth';
 import { useProposals, type Proposal } from '../api/proposalsApi';
+import { PasteFromAi } from './PasteFromAi';
 import { ProposalComposer } from './ProposalComposer';
 import { StatusTag } from './StatusTag';
 
@@ -18,7 +19,7 @@ export function ProposalsPage() {
   const { userId } = useAuth();
   const proposals = useProposals();
   const [tab, setTab] = useState<'received' | 'sent'>('received');
-  const [composing, setComposing] = useState<'dish' | 'menu' | null>(null);
+  const [composing, setComposing] = useState<'dish' | 'menu' | 'ai' | null>(null);
   const shown =
     proposals.data?.filter((item) => (item.createdBy === userId) === (tab === 'sent')) ?? [];
 
@@ -31,6 +32,9 @@ export function ProposalsPage() {
         </Button>
         <Button className="flex-1" variant="secondary" onClick={() => setComposing('menu')}>
           {text.proposeMenu}
+        </Button>
+        <Button className="w-full" variant="secondary" onClick={() => setComposing('ai')}>
+          {strings.aiImport.title}
         </Button>
       </div>
       <Chips
@@ -60,7 +64,11 @@ export function ProposalsPage() {
           ))}
         </ul>
       )}
-      {composing && <ProposalComposer type={composing} onClose={() => setComposing(null)} />}
+      {composing === 'ai' ? (
+        <PasteFromAi onClose={() => setComposing(null)} />
+      ) : (
+        composing && <ProposalComposer type={composing} onClose={() => setComposing(null)} />
+      )}
     </div>
   );
 }

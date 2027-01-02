@@ -23,6 +23,9 @@ select
   'email', now(), now(), now()
 from auth.users;
 
+-- Bình còn đúng 1 món nữa là tới bảo hiểm, để luồng Playwright 4 chắc chắn ra món Special.
+update profiles set gacha_pity = 19 where email = 'binh@example.com';
+
 -- Món và ngày lễ mẫu, tạo qua chính hàm của app.
 select set_config(
   'request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', false

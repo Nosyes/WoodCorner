@@ -32,6 +32,11 @@
 | T3.1 | `bonus_of` là `position` của thẻ gốc, không phải thứ tự lần quay | Theo chú thích của cột trong bảng `gacha_cards`; thẻ tặng chen giữa nên hai số khác nhau. |
 | T3.1 | Gửi lại `request_id` cũ thì thẻ giữ nguyên, còn số mắt và bộ đếm là giá trị hiện tại | Màn hình luôn hiện đúng số đang có. |
 | T3.1 | `_simulate_gacha` gọi chính hàm `_draw_cards` mà `roll_gacha` dùng | Mô phỏng đúng thuật toán thật, không có bản sao. |
+| T3.2 | Trang thử hoạt ảnh ở `?debug=1#/ui/rung-rinh`, chỉ có khi chạy `npm run dev` | Bản deploy không được có nút thử bậc. |
+| T3.4 | Nút "Đề xuất" trên thẻ mở đề xuất **thực đơn** với món đó, không phải đề xuất món | Món quay ra đã có sẵn trong danh sách; đề xuất lại món sẽ tạo bản trùng. |
+| T3.4 | Trong lúc diễn, số mắt trừ ngay nhưng thanh bảo hiểm và danh sách hôm nay chờ tới tổng kết | Không lộ kết quả trước khi món hiện ra. |
+| T3.4 | Mất mạng thì tự thử lại 2 lần rồi mới báo lỗi | Cùng `request_id` nên không mất thêm mắt (CD-09). |
+| T3.6 | Trong `seed.sql`, Bình bắt đầu với bộ đếm 19 | Lần roll đầu chắc chắn ra món ăn, luồng 4 không phụ thuộc may rủi. |
 
 ## Giai đoạn 2: giao diện
 

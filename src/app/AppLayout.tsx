@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router';
 import { Icon, type IconName } from '../components/ui/icons';
+import { LoadingState } from '../components/ui/states';
 import { BellLink } from '../features/notifications';
 import { strings } from '../lib/strings';
 
@@ -19,7 +21,9 @@ export function AppLayout() {
         <BellLink />
       </header>
       <main className="flex-1 px-4 pt-3 pb-28">
-        <Outlet />
+        <Suspense fallback={<LoadingState />}>
+          <Outlet />
+        </Suspense>
       </main>
       <nav
         aria-label={strings.nav.label}

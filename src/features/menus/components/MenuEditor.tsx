@@ -4,7 +4,7 @@ import { Button } from '../../../components/ui/Button';
 import { Chips } from '../../../components/ui/Chips';
 import { Sheet } from '../../../components/ui/Modal';
 import { Notice } from '../../../components/ui/Notice';
-import { DAILY_SLOTS, type MealSlot } from '../../../lib/catalog';
+import { DAILY_SLOTS, type DishCategory, type MealSlot } from '../../../lib/catalog';
 import { shortDate, weekdayName } from '../../../lib/dates';
 import { errorMessage } from '../../../lib/errors';
 import { strings } from '../../../lib/strings';
@@ -26,6 +26,7 @@ import {
 } from '../drafts';
 import { useSpecialDays } from '../useSpecialDays';
 import { ConflictStep } from './ConflictStep';
+import { DishSlotStep } from './DishSlotStep';
 import { DraftCard } from './DraftCard';
 
 const text = strings.menus;
@@ -33,6 +34,8 @@ const text = strings.menus;
 export type EditorStart =
   | { kind: 'plan'; week: string[]; dates: string[] }
   | { kind: 'meal'; date: string; slot: MealSlot; dishIds: string[] }
+  /** Đã có món, còn chọn ngày và buổi (từ thẻ Rung rinh). */
+  | { kind: 'dish'; dishId: string; category: DishCategory }
   | { kind: 'drafts'; drafts: Draft[] };
 
 interface MenuEditorProps {
@@ -58,7 +61,7 @@ export function MenuEditor({ start, onPropose, proposeOnly = false, onClose }: M
   const [slots, setSlots] = useState<MealSlot[]>(['sang', 'trua', 'toi']);
   const [special, setSpecial] = useState(false);
   const [drafts, setDrafts] = useState<Draft[] | null>(() => {
-    if (start.kind === 'plan') return null;
+    if (start.kind === 'plan' || start.kind === 'dish') return null;
     if (start.kind === 'drafts') return start.drafts;
     return [{ date: start.date, slot: start.slot, dishIds: start.dishIds, warnings: [] }];
   });
@@ -113,7 +116,7 @@ export function MenuEditor({ start, onPropose, proposeOnly = false, onClose }: M
       {
         menus: menus.map(toMenuInput),
         resolutions: decided,
-        source: randomized ? 'random' : 'manual',
+        source: start.kind === 'dish' ? 'gacha' : randomized ? 'random' : 'manual',
       },
       {
         onSuccess: (result) => {
@@ -207,7 +210,7 @@ export function MenuEditor({ start, onPropose, proposeOnly = false, onClose }: M
           </Button>
         )}
         <div className="sticky bottom-0 -mx-4 flex gap-3 bg-bg px-4 py-3">
-          {start.kind === 'plan' && (
+          {(start.kind === 'plan' || start.kind === 'dish') && (
             <Button variant="secondary" onClick={() => setDrafts(null)}>
               {text.back}
             </Button>
@@ -222,6 +225,19 @@ export function MenuEditor({ start, onPropose, proposeOnly = false, onClose }: M
             {proposeOnly ? strings.proposals.send : text.save}
           </Button>
         </div>
+      </Sheet>
+    );
+  }
+
+  if (start.kind === 'dish') {
+    return (
+      <Sheet title={text.title} onClose={onClose}>
+        <DishSlotStep
+          category={start.category}
+          onPick={(date, slot) =>
+            setDrafts([{ date, slot, dishIds: [start.dishId], warnings: [] }])
+          }
+        />
       </Sheet>
     );
   }

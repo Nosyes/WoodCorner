@@ -13,11 +13,13 @@ interface ProposalComposerProps {
   type: 'dish' | 'menu';
   /** Điền sẵn từ một bản có trước. */
   initial?: ProposalContent | undefined;
+  /** Gọi ngay khi đề xuất món đã gửi xong. */
+  onSent?: () => void;
   onClose: () => void;
 }
 
 /** F3: soạn đề xuất món hoặc thực đơn bằng đúng form của F1 và F2. */
-export function ProposalComposer({ type, initial, onClose }: ProposalComposerProps) {
+export function ProposalComposer({ type, initial, onSent, onClose }: ProposalComposerProps) {
   const create = useCreateProposal();
 
   if (type === 'menu') {
@@ -53,7 +55,7 @@ export function ProposalComposer({ type, initial, onClose }: ProposalComposerPro
       initial={initial?.type === 'dish' ? initial.dish : undefined}
       pending={create.isPending}
       error={create.error}
-      onSubmit={(payload) => create.mutate({ type: 'dish', payload })}
+      onSubmit={(payload) => create.mutate({ type: 'dish', payload }, { onSuccess: onSent })}
       onClose={onClose}
     />
   );

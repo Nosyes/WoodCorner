@@ -1,4 +1,4 @@
-import type { DishCategory, MealSlot } from '../../lib/catalog';
+import { tierOf, type DishCategory, type MealSlot } from '../../lib/catalog';
 import type { SuggestionWarning } from './api/menusApi';
 
 /** Một bữa đang soạn, chưa lưu. */
@@ -45,6 +45,13 @@ export function missingCategories(slot: MealSlot, categories: DishCategory[]): D
 /** TD-01: phải có ít nhất một bữa, và bữa nào cũng có món. */
 export const canSave = (drafts: Draft[]): boolean =>
   drafts.length > 0 && drafts.every((draft) => draft.dishIds.length > 0);
+
+/** Buổi gợi ý khi xếp một món có sẵn vào lịch. */
+export function defaultSlot(category: DishCategory): MealSlot {
+  if (category === 'special') return 'ca_ngay';
+  if (category === 'mon_sang') return 'sang';
+  return tierOf(category) === 'gold' ? 'trua' : 'phu';
+}
 
 /** TD-04, TD-05: buổi cả ngày chỉ có Special, buổi khác không có Special. */
 export const fitsSlot = (slot: MealSlot, category: DishCategory): boolean =>

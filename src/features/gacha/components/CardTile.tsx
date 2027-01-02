@@ -35,7 +35,7 @@ export function CardTile({ card, pityThreshold, onPlan, onPropose }: CardTilePro
     'min-h-11 w-full cursor-pointer rounded-full px-2 text-[15px] font-bold active:translate-y-0.5';
   return (
     <li
-      className={`flex w-full flex-col items-center gap-1.5 rounded-card border-[5px] p-2.5 text-center ${BORDERS[tier]}`}
+      className={`flex w-[calc(50%-6px)] max-w-[178px] flex-col items-center gap-1.5 rounded-card border-[5px] p-2.5 text-center ${BORDERS[tier]}`}
     >
       <DishArt name={name} category={category} className="size-24" />
       <span className="font-title text-lg leading-tight font-bold break-words">{name}</span>
@@ -72,7 +72,7 @@ export function CardGrid({
   ...rest
 }: { cards: readonly GachaCard[] } & Omit<CardTileProps, 'card'>) {
   return (
-    <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(136px,178px))] justify-center gap-3">
+    <ul className="flex w-full flex-wrap justify-center gap-3">
       {cards.map((card, index) => (
         <CardTile key={index} card={card} {...rest} />
       ))}
