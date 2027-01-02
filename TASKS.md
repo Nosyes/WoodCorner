@@ -42,7 +42,7 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 
 ## Giai đoạn 3 – Rung rinh
 
-- [ ] **T3.1** DB: `_draw_tier`, `roll_gacha`, `gacha_today`, `_simulate_gacha` + test RR-01..10, CD-09 và mô phỏng tỉ lệ.
+- [x] **T3.1** DB: `_draw_tier`, `roll_gacha`, `gacha_today`, `_simulate_gacha` + test RR-01..10, CD-09 và mô phỏng tỉ lệ.
 - [ ] **T3.2** Tách prototype thành `CookingScene`, `DishReveal`, `Summary`, `art/`, `useCookingLoop` (`docs/06-giao-dien.md` mục 7). Chạy với dữ liệu giả ở `?debug=1`.
   Xong khi: so cạnh bản chơi thử thì hình và nhịp 4 bậc, nổ đôi, Anh Chổi giống nhau.
 - [ ] **T3.3** `sound.ts` từ prototype, nút bật nhạc nhớ lựa chọn.

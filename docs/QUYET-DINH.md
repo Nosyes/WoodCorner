@@ -28,6 +28,10 @@
 | T2.1 | `request_resend` không làm gì với mail đã gửi | Tránh gửi trùng. |
 | T2.2 | Danh sách cần mua dùng lỗi `NOT_OWNER` khi không phải người nhận | Bảng mã lỗi không có mã riêng cho việc này. |
 | T2.3 | Trong lúc gửi, `mail_error` tạm là `SENDING` | Hai lần gọi cùng lúc chỉ gửi một mail. Bấm "Gửi lại" sẽ xoá dấu này. |
+| T2.8 | Làm tiếp giai đoạn 3 trong lúc chờ xác nhận mail thật | Người dùng bảo làm tiếp ngày 2027-01-02; code của T2.8 đã xong, chỉ còn bước xem mail. |
+| T3.1 | `bonus_of` là `position` của thẻ gốc, không phải thứ tự lần quay | Theo chú thích của cột trong bảng `gacha_cards`; thẻ tặng chen giữa nên hai số khác nhau. |
+| T3.1 | Gửi lại `request_id` cũ thì thẻ giữ nguyên, còn số mắt và bộ đếm là giá trị hiện tại | Màn hình luôn hiện đúng số đang có. |
+| T3.1 | `_simulate_gacha` gọi chính hàm `_draw_cards` mà `roll_gacha` dùng | Mô phỏng đúng thuật toán thật, không có bản sao. |
 
 ## Giai đoạn 2: giao diện
 

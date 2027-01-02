@@ -611,7 +611,18 @@ export type Database = {
         Returns: string
       }
       _clean: { Args: { p_text: string }; Returns: string }
+      _draw_cards: {
+        Args: { p_count: number; p_pity: number }
+        Returns: Json
+      }
+      _draw_tier: {
+        Args: { p_rand: number; p_rates: Json }
+        Returns: Database["public"]["Enums"]["gacha_tier"]
+      }
       _fail: { Args: { p_code: string; p_detail?: Json }; Returns: undefined }
+      _gacha_cards: { Args: { p_roll_ids: string[] }; Returns: Json }
+      _gacha_pool: { Args: Record<PropertyKey, never>; Returns: Json }
+      _gacha_state: { Args: { p_user: string }; Returns: Json }
       _lock_proposal: {
         Args: { p_id: string }
         Returns: {
@@ -651,6 +662,13 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      _nearest_tier: {
+        Args: {
+          p_pool: Json
+          p_tier: Database["public"]["Enums"]["gacha_tier"]
+        }
+        Returns: Database["public"]["Enums"]["gacha_tier"]
+      }
       _parse_menus: {
         Args: { p_menus: Json }
         Returns: {
@@ -679,6 +697,7 @@ export type Database = {
         }
         Returns: Json
       }
+      _simulate_gacha: { Args: { p_cards: number }; Returns: Json }
       _slots_conflict: {
         Args: {
           a: Database["public"]["Enums"]["meal_slot"]
@@ -700,6 +719,7 @@ export type Database = {
       }
       delete_holiday: { Args: { p_id: string }; Returns: undefined }
       export_all: { Args: Record<PropertyKey, never>; Returns: Json }
+      gacha_today: { Args: Record<PropertyKey, never>; Returns: Json }
       import_holidays: { Args: { p_rows: Json }; Returns: number }
       is_member: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_special_day: { Args: { d: string }; Returns: boolean }
@@ -716,6 +736,10 @@ export type Database = {
           p_reason?: string
           p_resolutions?: Json
         }
+        Returns: Json
+      }
+      roll_gacha: {
+        Args: { p_count: number; p_request_id: string }
         Returns: Json
       }
       save_dish: { Args: { p_dish: Json }; Returns: string }
