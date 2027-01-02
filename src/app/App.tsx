@@ -9,16 +9,17 @@ import { NotificationsPage } from '../features/notifications';
 import { ProposalDetailPage, ProposalsPage } from '../features/proposals';
 import { ShoppingDetailPage, ShoppingPage } from '../features/shopping';
 import { DishDetailPage, DishesPage } from '../features/dishes';
-import { strings } from '../lib/strings';
 import { CalendarRoute } from './CalendarRoute';
 import { AppLayout } from './AppLayout';
 import { MorePage } from './MorePage';
-import { PlaceholderPage } from './PlaceholderPage';
 import { createQueryClient } from './queryClient';
 
-// Tách chunk: chỉ tải hoạt ảnh khi mở Rung rinh.
+// Tách chunk: hoạt ảnh và biểu đồ chỉ tải khi mở.
 const GachaPage = lazy(() =>
   import('../features/gacha').then((feature) => ({ default: feature.GachaPage })),
+);
+const DashboardPage = lazy(() =>
+  import('../features/dashboard').then((feature) => ({ default: feature.DashboardPage })),
 );
 const UiGallery = lazy(() => import('./UiGallery'));
 // Nút thử bậc chỉ có khi chạy local (docs/06-giao-dien.md mục 7).
@@ -28,7 +29,6 @@ const GachaLab = import.meta.env.DEV
 
 export function App() {
   const [queryClient] = useState(createQueryClient);
-  const { nav } = strings;
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
@@ -67,7 +67,7 @@ export function App() {
                 <Route path="/can-mua" element={<ShoppingPage />} />
                 <Route path="/can-mua/:id" element={<ShoppingDetailPage />} />
                 <Route path="/thong-bao" element={<NotificationsPage />} />
-                <Route path="/dashboard" element={<PlaceholderPage title={nav.dashboard} />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/ngay-le" element={<HolidaysPage />} />
                 <Route path="/them" element={<MorePage />} />
                 <Route path="*" element={<Navigate to="/lich" replace />} />

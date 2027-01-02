@@ -108,6 +108,7 @@ test('không cuộn ngang ở 320 px', async ({ page }) => {
     'thong-bao',
     'them',
     'ngay-le',
+    'dashboard',
   ]) {
     await page.goto(`#/${path}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

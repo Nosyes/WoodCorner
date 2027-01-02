@@ -208,6 +208,21 @@ export const strings = {
     resend: 'Gửi lại từ bản này',
     removedDish: 'Món đã xoá',
   },
+  dashboard: {
+    period: 'Kỳ',
+    periods: { today: 'Hôm nay', week: 'Tuần này', month: 'Tháng này', year: 'Năm nay' },
+    byCategory: 'Số món theo loại',
+    top: 'Món dùng nhiều nhất',
+    bottom: 'Món ít dùng nhất',
+    perUser: 'Mỗi người đã làm',
+    person: 'Người',
+    dishesAdded: 'Món đã thêm',
+    proposalsSent: 'Đề xuất đã gửi',
+    gacha: 'Rung rinh theo bậc',
+    noMenus: 'Kỳ này chưa có thực đơn nào.',
+    noRolls: 'Kỳ này chưa ai quay món nào.',
+    times: (count: number) => `${count} lần`,
+  },
   aiImport: {
     title: 'Dán từ AI',
     guide:

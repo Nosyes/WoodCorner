@@ -72,3 +72,15 @@ test('F3: dán JSON từ AI, chọn món rồi gửi đề xuất', async ({ ope
   await page.getByRole('dialog').getByRole('button', { name: 'Đóng' }).last().click();
   await expect(page.getByRole('button', { name: new RegExp(name) })).toBeDisabled();
 });
+
+test('F7: Dashboard đổi kỳ và hiện đủ các mục', async ({ openAs }) => {
+  const page = await openAs(PEOPLE.an, '#/dashboard');
+  await page.getByRole('button', { name: 'Năm nay' }).click();
+  for (const name of ['Số món theo loại', 'Món ít dùng nhất', 'Rung rinh theo bậc']) {
+    await expect(page.getByRole('heading', { name })).toBeVisible();
+  }
+  await expect(
+    page.getByRole('region', { name: 'Món ít dùng nhất' }).getByRole('listitem'),
+  ).toHaveCount(10);
+  await expectNoSideScroll(page);
+});

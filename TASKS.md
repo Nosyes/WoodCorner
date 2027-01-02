@@ -53,7 +53,7 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 ## Giai đoạn 4 – Dashboard
 
 - [x] **T4.1** DB `get_dashboard` + test với dữ liệu cố định.
-- [ ] **T4.2** F7 giao diện với Recharts, tách chunk.
+- [x] **T4.2** F7 giao diện với Recharts, tách chunk.
 
 ## Giai đoạn 5 – Hoàn thiện và bàn giao
 
