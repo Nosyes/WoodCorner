@@ -1,0 +1,227 @@
+/* Hiệu ứng riêng của Rung rinh, chép từ prototype/rungrinh.html. Chỉ tải cùng màn Rung rinh. */
+.rr-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-kitchen);
+}
+.rr-stage > svg,
+.rr-stage > canvas,
+.rr-dim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rr-dim {
+  background: #241a3f;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.rr-double {
+  position: absolute;
+  inset-inline: 0;
+  top: 20%;
+  text-align: center;
+  font: 800 clamp(54px, 15vw, 110px) / 1 var(--font-title);
+  color: #fff;
+  -webkit-text-stroke: 14px var(--color-ink);
+  paint-order: stroke fill;
+  opacity: 0;
+  pointer-events: none;
+}
+.rr-double.go {
+  opacity: 1;
+  animation: rr-double 0.45s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+@keyframes rr-double {
+  0% {
+    transform: scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+}
+
+/* Hiện từng món */
+.rr-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  cursor: pointer;
+  color: #fff;
+}
+.rr-reveal[data-tier='blue'] {
+  background: radial-gradient(#4c8fd0, #1f4f88);
+}
+.rr-reveal[data-tier='purple'] {
+  background: radial-gradient(#8c68d0, #432c82);
+}
+.rr-reveal[data-tier='gold'] {
+  background: radial-gradient(#c98518, #7a4606);
+}
+.rr-reveal[data-tier='rainbow'] {
+  background: radial-gradient(#5a4390, #1c1338);
+}
+.rr-rays {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 200vmax;
+  max-width: none;
+  height: 200vmax;
+  margin: -100vmax;
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: rr-spin 40s linear infinite;
+}
+.rr-full .rr-rays {
+  opacity: 1;
+}
+@keyframes rr-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.rr-ring {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 300px;
+  height: 300px;
+  margin: -150px;
+  border-radius: 50%;
+  border: 10px solid #fff;
+  opacity: 0;
+}
+.rr-full .rr-ring {
+  animation: rr-ring 0.9s ease-out;
+}
+@keyframes rr-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.rr-rainbow-ring {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(96vw, 62vh, 560px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(#ff9cae, #ffc08a, #ffe08a, #a5e3b4, #9dceff, #cdb5ff, #ff9cae);
+  opacity: 0;
+  transform: scale(0.5) rotate(-1turn);
+  transition:
+    transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+.rr-rainbow-ring::after {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: #33265e;
+}
+.rr-full[data-tier='rainbow'] .rr-rainbow-ring {
+  opacity: 1;
+  transform: none;
+}
+.rr-dish {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  display: flex;
+  width: min(70vw, 46vh, 400px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: rr-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.rr-dish[data-two='true'] {
+  width: min(96vw, 74vh, 680px);
+  aspect-ratio: 2;
+}
+.rr-full .rr-dish {
+  animation: rr-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.rr-dish svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s;
+}
+@keyframes rr-in {
+  0% {
+    transform: translateX(-60vw) scale(1.5);
+  }
+}
+@keyframes rr-pop {
+  0% {
+    transform: scale(0.8);
+  }
+}
+/* Bóng món trước khi rõ hình */
+.rr-shadow,
+.rr-shadow * {
+  fill: #170e26 !important;
+  stroke: #170e26 !important;
+}
+.rr-art {
+  opacity: 0;
+}
+.rr-full .rr-art {
+  opacity: 1;
+}
+.rr-full .rr-shadow {
+  opacity: 0;
+}
+.rr-caption {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: max(7vh, 30px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: 0.35s;
+}
+.rr-full .rr-caption {
+  opacity: 1;
+  transform: none;
+}
+.rr-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rr-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: rr-flash 0.45s ease-out;
+}
+@keyframes rr-flash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Viền thẻ bậc cầu vồng */
+.rr-rainbow-border {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-card), var(--color-card)) padding-box,
+    var(--background-image-tier-rainbow) border-box;
+}

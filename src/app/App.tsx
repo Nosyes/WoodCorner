@@ -17,6 +17,10 @@ import { PlaceholderPage } from './PlaceholderPage';
 import { createQueryClient } from './queryClient';
 
 const UiGallery = lazy(() => import('./UiGallery'));
+// Nút thử bậc chỉ có khi chạy local (docs/06-giao-dien.md mục 7).
+const GachaLab = import.meta.env.DEV
+  ? lazy(() => import('../features/gacha/components/GachaLab'))
+  : null;
 
 export function App() {
   const [queryClient] = useState(createQueryClient);
@@ -33,6 +37,16 @@ export function App() {
                 element={
                   <Suspense fallback={<LoadingState />}>
                     <UiGallery />
+                  </Suspense>
+                }
+              />
+            )}
+            {isDebug() && GachaLab && (
+              <Route
+                path="/ui/rung-rinh"
+                element={
+                  <Suspense fallback={<LoadingState />}>
+                    <GachaLab />
                   </Suspense>
                 }
               />

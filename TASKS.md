@@ -43,9 +43,9 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 ## Giai đoạn 3 – Rung rinh
 
 - [x] **T3.1** DB: `_draw_tier`, `roll_gacha`, `gacha_today`, `_simulate_gacha` + test RR-01..10, CD-09 và mô phỏng tỉ lệ.
-- [ ] **T3.2** Tách prototype thành `CookingScene`, `DishReveal`, `Summary`, `art/`, `useCookingLoop` (`docs/06-giao-dien.md` mục 7). Chạy với dữ liệu giả ở `?debug=1`.
+- [x] **T3.2** Tách prototype thành `CookingScene`, `DishReveal`, `Summary`, `art/`, `useCookingLoop` (`docs/06-giao-dien.md` mục 7). Chạy với dữ liệu giả ở `?debug=1`.
   Xong khi: so cạnh bản chơi thử thì hình và nhịp 4 bậc, nổ đôi, Anh Chổi giống nhau.
-- [ ] **T3.3** `sound.ts` từ prototype, nút bật nhạc nhớ lựa chọn.
+- [x] **T3.3** `sound.ts` từ prototype, nút bật nhạc nhớ lựa chọn.
 - [ ] **T3.4** Nối với `roll_gacha`: `request_id`, thử lại khi lỗi, HA-01..10, mục "Hôm nay đã quay", thanh bảo hiểm, nút ở tổng kết mở F2/F3.
 - [ ] **T3.5** F3 dán JSON từ AI: nút Copy prompt, Zod, điền form, báo lỗi theo trường.
 - [ ] **T3.6** Playwright luồng 4 và 5.
