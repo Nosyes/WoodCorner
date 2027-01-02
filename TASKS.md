@@ -57,9 +57,9 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 
 ## Giai đoạn 5 – Hoàn thiện và bàn giao
 
-- [ ] **T5.1** Kiểm tra ngân sách JS (< 250 KB gzip lần tải đầu), Lighthouse trợ năng ≥ 90 ở màn Lịch và Món ăn, không cuộn ngang ở 320 px.
-- [ ] **T5.2** README cho người dùng: app là gì, link app, cách thêm ngày lễ mỗi năm, cách sao lưu, Supabase bị dừng thì làm gì, bật lại `keepalive`.
-- [ ] **T5.3** Rà soát bí mật: tìm trong toàn bộ lịch sử git các chuỗi giống khoá, email thật, mật khẩu. Không được có.
+- [x] **T5.1** Kiểm tra ngân sách JS (< 250 KB gzip lần tải đầu), Lighthouse trợ năng ≥ 90 ở màn Lịch và Món ăn, không cuộn ngang ở 320 px.
+- [x] **T5.2** README cho người dùng: app là gì, link app, cách thêm ngày lễ mỗi năm, cách sao lưu, Supabase bị dừng thì làm gì, bật lại `keepalive`.
+- [x] **T5.3** Rà soát bí mật: tìm trong toàn bộ lịch sử git các chuỗi giống khoá, email thật, mật khẩu. Không được có.
 - [ ] **T5.4 [NGƯỜI DÙNG]** Kiểm tra tay trên điện thoại thật theo `docs/08-kiem-thu.md` mục 4.
 
 ## Ghi chú của agent
@@ -68,3 +68,17 @@ Làm từ trên xuống. Mỗi việc xong khi đạt "Xong khi" và `npm run ch
 
 - **T0.5:** Repo là `Nosyes/WoodCorner`, app ở `https://nosyes.github.io/WoodCorner/`. Database đặt ở Frankfurt (`eu-central-1`). Bước deploy Edge Function để tới T2.3 vì chưa có function.
 - **T0.5:** Test `NOT_MEMBER` của BM-02 viết cùng hàm RPC ghi dữ liệu đầu tiên (T1.2), vì hiện chưa có hàm nào để gọi.
+- **T5.1:** JS lần tải đầu 219 KB gzip. Lighthouse trợ năng 100 ở Lịch, Món ăn, Rung rinh, Dashboard, Đề xuất (dữ liệu giả, bản build). Không cuộn ngang ở 320 px.
+- **T5.3:** Quét toàn bộ lịch sử git ngày 2027-01-02: không có khoá, mật khẩu hay email thật.
+
+## Danh sách thử tay (T5.4)
+
+Hai người cùng làm, mỗi người một điện thoại. Cần cả hai tài khoản.
+
+- [ ] Cả hai đăng nhập được ở <https://nosyes.github.io/WoodCorner/>.
+- [ ] A gửi một đề xuất món: B nhận được mail, bấm link trong mail mở đúng đề xuất đó.
+- [ ] B duyệt: A nhận được mail, món có trong Món ăn.
+- [ ] A gửi danh sách cần mua: B nhận được mail. B tick đủ thì A thấy "Đã mua".
+- [ ] Rung rinh chạy mượt; bật nhạc thì nghe tiếng, sang app khác thì nhạc dừng.
+- [ ] Nút "Bỏ qua" đưa thẳng tới "Mẻ này có gì?". Tải lại trang vẫn thấy mục "Hôm nay đã quay".
+- [ ] Xuất dữ liệu tải về một file JSON mở được.
